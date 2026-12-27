@@ -1,0 +1,92 @@
+[
+  {
+    "domain": "DSB",
+    "noise": 5,
+    "metric": "loc",
+    "n": 38400,
+    "replicates": 24,
+    "model_known_prior": 0.9995310703490882,
+    "mc_se": 8.017203549436925e-06,
+    "correct_fraction": 0.9995518663194444
+  },
+  {
+    "domain": "DSB",
+    "noise": 5,
+    "metric": "level",
+    "n": 33600,
+    "replicates": 24,
+    "model_known_prior": 0.9997792235423345,
+    "mc_se": 6.407778196681139e-06,
+    "correct_fraction": 0.9997916666666665
+  },
+  {
+    "domain": "DSB",
+    "noise": 5,
+    "metric": "joint",
+    "n": 38400,
+    "replicates": 24,
+    "model_known_prior": 0.9993442900797588,
+    "mc_se": 1.0987934109901129e-05,
+    "correct_fraction": 0.9993793402777778
+  },
+  {
+    "domain": "DSB",
+    "noise": 10,
+    "metric": "loc",
+    "n": 38400,
+    "replicates": 24,
+    "model_known_prior": 0.992101326143667,
+    "mc_se": 3.862240781827277e-05,
+    "correct_fraction": 0.9921332465277777
+  },
+  {
+    "domain": "DSB",
+    "noise": 10,
+    "metric": "level",
+    "n": 33600,
+    "replicates": 24,
+    "model_known_prior": 0.9949513455316438,
+    "mc_se": 2.3730065120928223e-05,
+    "correct_fraction": 0.9950545634920634
+  },
+  {
+    "domain": "DSB",
+    "noise": 10,
+    "metric": "joint",
+    "n": 38400,
+    "replicates": 24,
+    "model_known_prior": 0.988657260720899,
+    "mc_se": 3.922285905227732e-05,
+    "correct_fraction": 0.9887163628472222
+  },
+  {
+    "domain": "DSB",
+    "noise": 20,
+    "metric": "loc",
+    "n": 38400,
+    "replicates": 24,
+    "model_known_prior": 0.945779645547109,
+    "mc_se": 8.168976202460536e-05,
+    "correct_fraction": 0.9459841579861111
+  },
+  {
+    "domain": "DSB",
+    "noise": 20,
+    "metric": "level",
+    "n": 33600,
+    "replicates": 24,
+    "model_known_prior": 0.9612729084191899,
+    "mc_se": 7.661943376321184e-05,
+    "correct_fraction": 0.961424851190476
+  },
+  {
+    "domain": "DSB",
+    "noise": 20,
+    "metric": "joint",
+    "n": 38400,
+    "replicates": 24,
+    "model_known_prior": 0.9246368287871292,
+    "mc_se": 8.563605578362002e-05,
+    "correct_fraction": 0.9249902343749999
+  }
+]

@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单趟识别 · 方法依据与验证设计</title>
+<style>
+body{background:#eff4f8;margin:auto;max-width:1040px;font:17px/1.85 "Microsoft YaHei",sans-serif;color:#18354a}main{margin:24px 0;padding:4% 6%;background:white}h1{font-size:30px;line-height:1.45}h2{margin-top:1.8em;font-size:22px;color:#075783}h3{font-size:19px}a{color:#006988}small{color:#517081}em{font-style:normal;color:#007367;font-weight:bold}section{margin-bottom:1em}b{font-weight:700}.formula{font:20px/1.65 Cambria,serif;background:#f3f7f9;padding:10px 18px;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%}td,th{padding:11px 6px;text-align:left;border-bottom:1px solid #dbe7eb}th{background:#eef5f7}li{margin:.8em 0}@media print{body{background:white;font-size:11pt}main{padding:0}h2, h3{break-after:avoid}li,.formula{break-inside:avoid}}
+</style><main>
+<small>方法说明　/　单趟、多任务、无迁移</small>
+<h1>降低两端轻损伤漏检与健康误报</h1>
+<p>定位头需要区分健康与七个损伤位置。程度头只接收真实受损样本的监督。一个模型在同一趟记录上同时给出两组概率。健康判定会屏蔽程度显示，因此需要同时报告独立头的准确率和整套模型的正确率。</p>
+<h2>一　为什么需要同时看三种错误</h2>
+<p>在 27 m、P00 单损伤样本中，每域验证集共 12,800 趟。健康 1,600 趟，1/8 和 7/8 两个位置的 0.1 损伤各 400 趟。定义健康误报率为健康判为任意受损位置的比例。两端轻损伤判为健康计为漏检，判为其他损伤位置计为错位，只有判对真实位置才计为定位正确。</p>
+<div class="formula">R<sub>端部正确</sub> + R<sub>端部错位</sub> + R<sub>端部漏检</sub> = 1</div>
+<p>在其余样本不变时，健康误报率降低 10 个百分点，总体定位准确率上升 1.25 个百分点。两端轻伤定位正确率提高 10 个百分点，总体只上升 0.625 个百分点。若只把漏检改成错位，总体准确率不变。程度任务中，两端 0.1 样本合计占 800/11,200，还要改善中间程度的混淆。</p>
+<p>补充的 ROC 曲线以最大损伤位置分数减去健康分数作判别依据，比较固定健康误报下的检出能力。部署默认取最大概率类别，未增加健康权重或手工阈值。</p>
+<h2>二　哪些机制值得试验</h2>
+<section><h3>1　保留过桥时长信息，消除时间对齐引入的歧义</h3>
+<p>统一到相对过桥进程可以对齐车辆经过各截面的顺序，但同一个相对时间步在不同趟所对应的物理时间不同。模型用本趟记录的有效采样区间生成掩码，学习通道增益和偏移。没有向网络提供车速、车辆编号、刚度折减真值或另一趟响应。</p>
+<div class="formula">z′<sub>t,c</sub> = [1 + γ<sub>c</sub>(m)] z<sub>t,c</sub> + β<sub>c</sub>(m)</div>
+<p>其中 m 是变长记录的有效范围，γ 与 β 由同一个掩码编码网络生成。车桥数据的运行条件影响见 <a href="https://link.springer.com/article/10.1007/s43452-024-01001-9">Cantero 等，2024，数值基准研究</a>。按条件调整通道响应借鉴 <a href="https://arxiv.org/abs/1709.07871">Perez 等，FiLM，AAAI 2018</a>。把有效长度作为条件是本研究的实现选择。</p></section>
+<section><h3>2　分层定位和按位置推断损伤程度</h3>
+<p>对照网络直接输出八个定位分数。分层候选把第一个分数解释为健康相对于受损的对数优势，另七个分数学习受损条件下的位置分布。在训练中，损伤位置标签不含折减程度。对程度头，可把模型预测的七个条件位置概率作为混合系数，合成四档程度分布。推理时不用真实位置。</p>
+<div class="formula">P(Y = 0 | x) = σ(a)　　 P(Y = j | x) = [1 − σ(a)] softmax(b)<sub>j</sub><br>P(H = h | x, Y ≠ 0) = Σ<sub>j</sub> P(Y = j | x, Y ≠ 0) P(H = h | x, Y = j)</div>
+<p>条件概率分解参考 <a href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Bertinetto_Making_Better_Mistakes_Leveraging_Class_Hierarchies_With_Deep_Networks_CVPR_2020_paper.pdf">Bertinetto 等，Making Better Mistakes，CVPR 2020</a>。H01 只改定位参数化，H02 只改程度，H03 合并两者。粗分类损失是另设的消融项。分解本身不能保证更好的识别率。</p></section>
+<section><h3>3　按时段学习滤波与跨位置关联</h3>
+<p>同一卷积核对所有位置作相同变换，近支座的微弱变化可能被较强的正常振动覆盖。候选网络用记录掩码调节不同时间步的响应，或学习多个跨时间卷积与线性投影的组合。所有变换参数由反向传播学习。没有固定时频变换、人工频率挑选或参考健康波形。以位置和程度分组比较召回率，可直接检验增益是否落在桥端。</p>
+<p>条件滤波借鉴 <a href="https://arxiv.org/abs/1605.09673">Jia 等，Dynamic Filter Networks，NeurIPS 2016</a> 和 <a href="https://proceedings.neurips.cc/paper/2019/hash/f2201f5191c4e92cc5af043eebfd0946-Abstract.html">Yang 等，CondConv，NeurIPS 2019</a>。这些论文为方法提供先例，本数据集上的效果由消融结果决定。</p></section>
+<section><h3>4　控制实测过拟合</h3>
+<p>实测训练仅在同一原始趟内做短时平移及强度不同的随机失活，比较轻微时间扭曲、短片段遮蔽、预测一致性和参数扰动的影响。验证和测试每趟只作一次确定性前向运算，不加人工测量噪声。内层参数扰动的依据见 <a href="https://arxiv.org/abs/2010.01412">Foret 等，SAM，ICLR 2021</a>。双向 KL 一致性参考 <a href="https://proceedings.neurips.cc/paper/2021/hash/5a66b9200f29ac3fa0ae244cc2a51b39-Abstract.html">Liang 等，R-Drop，NeurIPS 2021</a>。只在相应候选中启用这些训练项。</p></section>
+<section><h3>5　检验采样点之间的入桥偏差</h3>
+<p>两个采样点之间的时间偏差在振动信号中会造成相位差。对单个频率为 f 的分量，时间偏差 Δt 对应的相位差为 2πfΔt。在较低采样率下，同样半个采样点对应的时间更长。<a href="https://openaccess.thecvf.com/content_CVPR_2019/papers/Lohit_Temporal_Transformer_Networks_Joint_Learning_of_Invariant_and_Discriminative_Time_CVPR_2019_paper.pdf">Lohit 等，CVPR 2019</a>讨论了时间对齐与时序分类。此处利用采集时间戳进行固定坐标变换，后续识别特征由网络学习。</p>
+<p>本地 27 m 文件中，设首个保留采样的零基序号为 i，记录从 0 到 j。检查训练集时间轴发现，两库均存在常数 r，满足 |rj − (i+1)| ≤ 0.5。在全部训练记录对应区间的交集内，最小分母的有理数为 105/137。该比值由本批时轴核验得出，只用于定位采样边界。它不代表通用桥梁常数，实测不套用。<a href="time_audit.json">原始时间轴核验</a></p>
+<div class="formula">连续过桥时间 T = (1 − r) j Δt　　　积分范围 [rj Δt, j Δt]</div>
+<p>G00 用整数过桥窗与原有效长度。P02 只修正有效时长，P05 只修正对齐区间，P03 同时修正两者。四组保持相同网络、噪声抽样概率和随机种子。单趟每通道噪声标准差始终按原过桥窗计算，先加噪再作区间平均，桥前零值不参与噪声定标。实际训练通过线性投影的精确协方差生成等分布噪声，验证时直接在原生采样点上加噪。</p>
+<p><a href="https://link.springer.com/article/10.1007/s43452-024-01001-9">Cantero 等的公开论文</a>描述了监测场景、接近段和数据生成原理。这里使用用户提供的扩展包。公开原文中的位置、程度、车辆和速度分布不能直接代替本批文件统计。</p></section>
+<section><h3>6　单趟响应调节与有序程度判别</h3>
+<p>有效时长编码提供时间条件，低秩投影让同一次通行的不同时间段拥有不同贡献。B 组进一步比较利用卷积响应和时间掩码共同调节投影。C 组用学习得到的通道响应调节增益，推理时不输入噪声档。两路乘积及通道调节参考 <a href="https://arxiv.org/abs/1504.07889">Lin 等，Bilinear CNNs</a> 和 <a href="https://openaccess.thecvf.com/content_cvpr_2018/papers/Hu_Squeeze-and-Excitation_Networks_CVPR_2018_paper.pdf">Hu 等，Squeeze-and-Excitation Networks</a>。监督对象仍为单趟位置与程度。</p>
+<p>四个折减等级具有顺序。部分 O 组候选将“程度超过相邻阈值”的条件概率相乘，再转换为四档概率，思路参考 <a href="https://arxiv.org/abs/2111.08851">Shi 等，CORN</a>。项目用四类交叉熵训练，还比较按位置混合的条件分布。任何模型推理时都不输入真实位置。普通交叉熵和小幅标签平滑的比选依据见 <a href="https://arxiv.org/abs/1906.02629">Müller 等，NeurIPS 2019</a>。这些论文提供机制依据，达标与否只由本项目的实测指标判断。</p></section>
+<h2>三　实验边界与选轮</h2>
+<table><tr><th>环节</th><th>实际使用的资料</th></tr>
+<tr><td>训练</td><td>每次从零初始化，最多 200 轮。仿真用 5%、10%、20% 在线噪声增强，噪声观察频率可作为训练超参数。实测无加噪。样本随机打乱，健康类无额外权重。</td></tr>
+<tr><td>验证</td><td>四档固定噪声分别作图。新实验仅按 20% 噪声验证集两任务交叉熵的均值选择共同的最低损失轮。实测用各自验证损失。验证集不反向传播。</td></tr>
+<tr><td>测试</td><td>先确定主干、训练参数和权重文件，再作最终评估。历史对照曾使用相同划分，写论文时应披露并在独立数据上复核。</td></tr></table>
+<p>若只有损伤程度头正确、定位头判健康，该趟在程度头独立指标中仍计为程度正确，在系统双正确率中计为错误。训练图中的训练值为关闭 Dropout 后在训练记录上重新测量的交叉熵及准确率。带正则的更新目标另存于逐轮历史。四条曲线共用训练轮次，左右坐标分别表示准确率和损失。</p>
+<p><a href="分档对比.html">查看分档结果</a>　　 <a href="实时进度.html">查看全部训练记录</a></p></main></html>
+

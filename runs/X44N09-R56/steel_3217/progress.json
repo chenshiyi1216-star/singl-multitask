@@ -1,0 +1,24 @@
+{
+  "name": "X44N09-R56",
+  "task": "steel",
+  "seed": 3217,
+  "stage": "complete",
+  "epoch": 200,
+  "best": 137,
+  "best_loss": 0.401879221200943,
+  "current": {
+    "epoch": 200,
+    "lr": 3.5999999999999994e-05,
+    "val_acc_raw": 0.8333333730697632,
+    "val_loss_raw": 0.449406236410141,
+    "train_loss": 0.007183573208749294,
+    "train_acc": 1.0,
+    "val_loss": 0.449406236410141,
+    "val_acc": 0.8333333730697632,
+    "select_loss": 0.449406236410141,
+    "select_acc": 0.8333333730697632,
+    "update_objective": 0.10782453417778015
+  },
+  "seconds": 16.5,
+  "time": "2026-12-27T12:49:58"
+}

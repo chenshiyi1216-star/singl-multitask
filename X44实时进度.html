@@ -1,0 +1,187 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>X44 训练进度</title>
+<style>body{margin:auto;max-width:1510px;font:15px/1.65 "Microsoft YaHei",Arial,sans-serif;color:#142f44;padding:1.6vw;background:#f2f6f8;font-variant-numeric:tabular-nums}header,section{background:white;border-radius:12px;padding:17px 2vw;margin-bottom:14px}h1,h2,p{margin:4px 0 10px}h1{font-size:26px}h2{font-size:20px}small,p{color:#4c6679}b{color:#006e64}.scroll{overflow:auto;max-height:67vh}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}td,th{padding:8px 10px;border-bottom:1px solid #dbe5e9}th{position:sticky;top:0;background:#eaf2f6}th:first-child,td:first-child{text-align:left}td:first-child{white-space:normal;min-width:150px}small{display:block}.active{background:#ecfaf7}button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid #9ab9c6;color:#16415b;background:white;padding:4px 13px;margin-right:6px}button.sel{color:white;background:#0b5466}a{color:#126693}.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}.track{height:7px;border-radius:12px;background:#e5eef0;margin:6px 0 8px}.track i{display:block;height:100%;border-radius:10px;background:#08867a}.legend{display:inline-flex;align-items:center;margin-right:22px;font-size:14px}.legend i{width:26px;display:inline-block;margin-right:6px}svg{width:100%;height:auto}#summary span{display:inline-block;margin:0 20px 0 0}.stats{display:flex;flex-wrap:wrap;gap:20px}.stats span{font-size:18px}strong{font-weight:650}#stamp{float:right;font-size:13px}@media(max-width:860px){.pair{display:block}#stamp{float:none}body{font-size:14px}.stats{gap:9px}.stats span{font-size:15px}.legend{margin-right:8px}}</style>
+<header><small id="stamp"></small><h1>X44　单趟多任务训练</h1><a href="实测五折进度.html" style="display:inline-block;font-weight:bold;color:#075e68;background:#e0f3ed;border-radius:5px;padding:7px 14px;margin-right:14px">实测五折进度和逐折拟合 →</a><a href="N09实验进度.html" style="display:inline-block;font-weight:700;background:#04695e;color:#fff;padding:8px 17px;border-radius:5px;margin:8px 12px 10px 0;text-decoration:none">DM-MTCNN　拟合、轮数与消融对照 →</a><div id="summary"></div><a href="N09五种子实时.html" style="font-weight:bold;color:#08685f;float:right">N09 五种子进度与均值 →</a><div id="controls"></div>
+<style>.lookup44{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 10px}.lookup44 input{padding:5px 10px;font:inherit;border-radius:6px;border:1px solid #96b3c1;color:#123d52;max-width:200px}.lookup44 button{margin:0}.lookup44 a{padding:4px 10px}.lookup44 button[type=submit]{background:#0b6861;border-color:#0b6861;color:#fff}.pinbutton{border:0;text-decoration:underline;font:inherit;color:#075d83;padding:0;background:none;margin:0}.result44{background:#f0f8f8;border-left:4px solid #11766b;border-radius:6px;padding:10px 14px;margin:9px 0}.result44 h2{font-size:17px;margin:0 0 6px}.result44 h2 a{font-size:15px;margin-left:12px}.result44 .stats{margin:4px 0}.result44 .stats span{font-size:16px;min-width:128px}.result44 small{margin-top:6px}</style>
+<form class="lookup44" onsubmit="choose44(E('search44').value);return false"><label for="search44">查找型号</label><input id="search44" type="search" list="datalist44" placeholder="例如 N09 或 X44N09" autocomplete="off"><datalist id="datalist44"></datalist><button type="submit">固定查看</button><button type="button" onclick="choose44('')">清除</button><button type="button" onclick="pin44('X44N09-DSB-7421',0)">X44N09 · DSB · 0%</button><button type="button" onclick="pin44('X44N09-DSA-7421',0)">X44N09 · DSA · 0%</button></form>
+<div id="pickresult" aria-live="polite"></div><p>实时读入已写完的每轮记录。训练中展示当前轮，完成后展示最低 20% 联合验证损失对应轮。图中左轴为准确率，右轴为交叉熵，横轴为轮次。空白段为尚未训练的轮次。</p><div id="legend"></div><a href="X44全部配置对照.html" style="font-weight:700">四档八项对照</a>　<a href="X44十组对照.html">首批十组对照</a>　<a href="X44桥端优化.html">逐端误差</a>　<a href="实时进度.html">全部训练记录</a></header>
+<style>
+#basis{border-left:5px solid #11766b;padding:13px 2vw 16px}
+#basis td{font-size:16px;font-weight:600}#basis th{font-weight:400;background:#eef5f6;color:#365164}#basis small{font-size:13px;font-weight:400}#basis a{text-decoration:none}#basis td:first-child{color:#08685f}#basis td,#basis th{padding:7px 12px}#basis h2{margin:0 0 5px}#basis .scroll{max-height:none}.stats span{display:block}.stats em,.delta{display:block;font-style:normal;font-size:13px;font-weight:500}.better{color:#007064}.worse{color:#ad4717}.tied{color:#627383}.stats{justify-content:space-between;gap:12px;margin:12px 0 4px}.stats>span{min-width:135px}
+</style><section id="basis"></section>
+<div id="cards"></div>
+<style>
+#all table{border-collapse:separate;border-spacing:0}#all th{padding:0;z-index:2;border-bottom:1px solid #bdd3dd}#all th:last-child{padding:0 9px}
+#all .sort44{background:transparent;color:inherit;display:block;width:100%;text-align:inherit;border:none;border-radius:0;font-weight:600;margin:0;padding:11px 8px;white-space:nowrap}
+#all .sort44:hover,#all .sort44:focus-visible{background:#d4e8ee;color:#134a60}
+#all .sort44:focus-visible{outline:2px solid #0b746d;outline-offset:-3px}#all th[aria-sort]{color:white;background:#105c67}
+#all th[aria-sort] .sort44:hover,#all th[aria-sort] .sort44:focus-visible{color:white;background:#0d505a}
+#all tbody tr:hover{background:#edf6fa}#all td{padding:8px 7px}#all td:first-child{max-width:245px}#all th .sort44{padding:10px 7px}#all .arr{margin-left:3px}#all .ref{background:#f1f7fa;font-weight:600}
+#all .arr{font-family:Arial,sans-serif;margin-left:5px;color:#628193;font-size:14px}#all th[aria-sort] .arr{color:white}
+.tools44,.tools44>div{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.tools44{justify-content:space-between;margin:5px 0 8px}.tools44 button{margin-right:0;padding:4px 11px;font-size:14px}
+.tools44 label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;padding:4px 5px}.tools44 input{accent-color:#0b5466}
+#summary44{font-size:14px;color:#0b5a67}#table44 p{margin:6px 0 12px;font-size:14px}
+</style>
+<section id="table44"><h2>全部配置与原版差值</h2>
+<div class="tools44"><div>
+<button id="domBoth" onclick="filter44('',only44)">全部</button>
+<button id="domDSA" onclick="filter44('DSA',only44)">DSA</button>
+<button id="domDSB" onclick="filter44('DSB',only44)">DSB</button>
+<label><input type="checkbox" id="finished44" onchange="filter44(domain44,this.checked)">只看已完成</label>
+<button onclick="reset44()">恢复默认</button></div><span id="summary44" aria-live="polite"></span></div>
+<p>点击表头排序，再点一次反向。按各列的原始数值排序，差值以百分点显示。最低损失始终为 20% 噪声下的联合验证损失。定位、程度、误报、漏检、判对随噪声档切换。<b>四档提升</b>仅计已完成模型的 8 项准确率（4 档 × 定位和程度），以同种子原版为基准。</p>
+<div class="scroll" id="all"></div></section>
+<script>
+const details44={"X44P01": "学习率 0.0016，批量 480", "X44P02": "学习率 0.0016，批量 600", "X44P03": "学习率 0.00145，批量 400", "X44P04": "学习率 0.0018，批量 480", "X44P05": "学习率 0.002，批量 600，权重衰减 0.025", "X44P06": "学习率 0.0012，批量 400，权重衰减 0.025", "X44P07": "学习率 0.0016，批量 480，权重衰减 0.025", "X44P08": "学习率 0.002，批量 600，β₂=0.99", "X44P09": "学习率 0.0012，批量 400，β₂=0.99", "X44P10": "学习率 0.0016，批量 480，β₂=0.98", "X44P11": "学习率 0.002，批量 600，噪声比 2∶1∶4", "X44P12": "学习率 0.0012，批量 400，噪声比 2∶1∶4", "X44P13": "学习率 0.0016，批量 480，噪声比 2∶1∶4", "X44P14": "学习率 0.002，批量 600，特征失活 0.0125", "X44P15": "学习率 0.0012，批量 400，特征失活 0.0125", "X44P16": "学习率 0.0016，批量 480，特征失活 0.04", "X44P17": "学习率 0.002，批量 600，两次独立加噪", "X44P18": "学习率 0.0012，批量 400，两次独立加噪", "X44P19": "学习率 0.0016，批量 480，两次独立加噪", "X44P20": "学习率 0.002，批量 600，同趟一致性 0.12", "X44P21": "学习率 0.0012，批量 400，同趟一致性 0.12", "X44P22": "学习率 0.0016，批量 480，同趟一致性 0.1", "X44P23": "学习率 0.002，批量 600，噪声比 2∶1∶4，同趟一致性 0.2", "X44P24": "学习率 0.0012，批量 400，噪声比 2∶1∶4，同趟一致性 0.2", "X44P25": "学习率 0.0016，批量 480，噪声比 2∶1∶4，同趟一致性 0.12", "X44P26": "学习率 0.002，批量 600，权重衰减 0.025，同趟一致性 0.08", "X44P27": "学习率 0.0012，批量 400，权重衰减 0.025，同趟一致性 0.08", "X44P28": "学习率 0.0016，批量 480，权重衰减 0.025，同趟一致性 0.08", "X44P29": "学习率 0.002，批量 600，同趟正反噪声", "X44P30": "学习率 0.0012，批量 400，同趟正反噪声", "X44P31": "学习率 0.002，批量 600，弱噪声教师", "X44P32": "学习率 0.0012，批量 400，弱噪声教师", "X44P33": "学习率 0.002，批量 600，分阶段加噪", "X44P34": "学习率 0.0012，批量 400，分阶段加噪", "X44P35": "学习率 0.0016，批量 480，分阶段加噪", "X44P36": "学习率 0.002，批量 600，焦点损失 0.25", "X44P37": "学习率 0.0012，批量 400，焦点损失 0.25", "X44P38": "学习率 0.0016，批量 480，焦点损失 0.25", "X44P39": "学习率 0.0016，批量 480，竞争类损失 0.2", "X44P40": "学习率 0.00225，批量 600，权重衰减 0.025", "X44P41": "学习率 0.00135，批量 400，权重衰减 0.04", "X44P42": "学习率 0.0018，批量 480，权重衰减 0.04，β₂=0.99", "X44P43": "学习率 0.0021，批量 480，权重衰减 0.035", "X44P44": "学习率 0.0011，批量 320", "X44P45": "学习率 0.00095，批量 256", "X44P46": "学习率 0.00085，批量 240，权重衰减 0.035"};
+let current,noise=3;const E=id=>document.getElementById(id),fix=(s,n=2)=>(s+1.e-10).toFixed(n),cs=['#0769A1','#00796B','#B64B13','#8D438D'],rates=[0,5,10,20]
+function show44(d){
+ for(const z of d.rows)if(details44[z.id])z.desc=details44[z.id]
+ current=d;render()
+}
+function wins44(z){
+ if(z.status!=='完成'||!z.v||z.id==='X44')return null
+ const ref=reference(z)
+ if(!ref||ref.seed!==z.seed)return null
+ let up=0,tie=0
+ for(let i=0;i<4;i++){
+  const a=exact(z.v[i]),b=exact(ref.v[i])
+  for(let k=0;k<2;k++){if(a[k]>b[k])up++;else if(a[k]===b[k])tie++}
+ }
+ return {up,tie,down:8-up-tie}
+}
+function winText44(z){
+ const w=wins44(z)
+ if(!w)return z.id==='X44'?'基准':'—'
+ return '<strong class="'+(w.down?'':'better')+'">'+w.up+' / 8</strong><small>'+w.tie+' 平 · '+w.down+' 降</small>'
+}
+function graph(z,task){
+ let v=z.lines[noise].slice(task*4,task*4+4),top=task?2:2.5,title=task?'程度':'定位';
+ let text=(x,y,t,a='middle',c='#18364c')=>'<text x="'+x+'" y="'+y+'" font-size="15" text-anchor="'+a+'" fill="'+c+'">'+t+'</text>';
+ let s=text(39,19,title+'   '+rates[noise]+'% 噪声','start')+text(561,19,'第 '+z.epoch+' 轮','end')+'<path d="M44 49V221H561V49" fill="none" stroke="#547183"/>';
+ for(let i=0;i<=5;i++)s+=text(38,226-34.4*i,20*i,'end',cs[0])+text(568,226-34.4*i,fix(top*i/5,1),'start',cs[2])+text(44+i*103.4,242,i*40)
+ for(let i=0;i<4;i++)s+='<polyline fill="none" stroke="'+cs[i]+'" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="'+(i%2?'7 4':'none')+'" points="'+v[i].map((x,j)=>fix(44+517*j/200)+','+fix(221-172*x/(i>=2?top:1))).join(' ')+'"/>';
+ return '<div><svg viewBox="0 0 615 254">'+s+'</svg><small>准确率　训练 '+fix(100*v[0].at(-1))+'%　验证 '+fix(100*v[1].at(-1))+'%　　损失　训练 '+fix(v[2].at(-1),4)+'　验证 '+fix(v[3].at(-1),4)+'</small></div>'
+}
+function changeTag(v,b,i){
+ let bad=(i===2||i===3),delta=v-b,color=Math.abs(delta)<.005?'tied':(bad?delta<0:delta>0)?'better':'worse',txt=color==='tied'?'持平':(delta>0?'+':'−')+fix(Math.abs(delta))+' 个百分点';
+ return '<em class="delta '+color+'">'+txt+'</em>'
+}
+function reference(z){
+ return current.rows.find(q=>q.id==='X44'&&q.dom===z.dom&&q.seed===z.seed&&q.status==='完成'&&q.v)
+}
+function diff44(z,i,a){
+ if(z.id==='X44')return ''
+ const b=reference(z)
+ return b?changeTag(a,exact(b.v[noise])[i],i):'<small>待同种子原版</small>'
+}
+function exact(a){return a.map((v,i)=>i<5?Math.round(v*([12800,11200,1600,800,800][i]/100))/([12800,11200,1600,800,800][i]/100):v)}
+function baseline(r){
+ const ref=r.filter(z=>z.id==='X44'&&z.seed===7421&&z.v).sort((a,b)=>a.dom.localeCompare(b.dom));
+ return '<h2>原版 X44 基准　·　种子 7421　·　'+rates[noise]+'% 噪声</h2><div class="scroll"><table><thead><tr>'+['原模型','入选轮','定位','程度','健康误报','两端轻伤漏检','两端轻伤判对','定位 / 程度验证损失','图表'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+ref.map(z=>{const a=exact(z.v[noise]);return '<tr data-dom="'+z.dom+'">'+['X44 · '+z.dom,z.best+' / 200',...a.slice(0,5).map(x=>fix(x)+'%'),fix(a[7],4)+' / '+fix(a[8],4),'<a href="'+z.report+'" target="_blank">曲线与矩阵</a>'].map(x=>'<td>'+x+'</td>').join('')+'</tr>'}).join('')+'</tbody></table></div><small>对照取原版已选轮的固定验证结果。下方差值为候选减同域、同噪声、同训练种子的原版。同种子基准尚未完成时不显示差值。绿色表示改善，橙色表示退步。误报和漏检越低越好。训练中的差异仅供跟踪。</small>'
+}
+function render(){
+ let r=current.rows,act=r.filter(a=>a.status==='训练中');
+ let stamp=E('stamp');stamp.innerHTML='本机记录 '+current.time.replace('T',' ')+'　·　'+(act.length?'每 5 秒检查':'快照');
+ E('summary').innerHTML=['初次对照','追加试验','复验','扩展筛选'].flatMap(g=>['DSA','DSB'].map(d=>{let a=r.filter(x=>x.group===g&&x.dom===d);if(!a.length)return '';return '<span>'+g+' '+d+'　<b>'+a.filter(x=>x.status==='完成').length+' / '+a.length+'</b></span>'})).join('')+'<p>当前训练 '+act.length+' 组</p>';
+ E('controls').innerHTML=rates.map((n,i)=>'<button class="'+(i===noise?'sel':'')+'" onclick="changeNoise44('+i+')">'+n+'%</button>').join('')
+ E('legend').innerHTML=['训练准确率','验证准确率','训练损失','验证损失'].map((s,i)=>'<span class="legend"><i style="border-top:3px '+(i%2?'dashed':'solid')+' '+cs[i]+'"></i>'+s+'</span>').join('')
+ E('basis').innerHTML=baseline(r);showPicked44();
+ E('cards').innerHTML=act.sort((x,y)=>Number(y.id==='X44N09')-Number(x.id==='X44N09')).map(z=>{let a=exact(z.v[noise]),b=reference(z);return '<section><small style="float:right">最近一轮 '+z.time.slice(11)+'</small><h2>'+z.id+'　'+z.dom+'　'+z.epoch+' / 200　<b>'+fix(z.epoch/2,1)+'%</b></h2><div class="track"><i style="width:'+z.epoch/2+'%"></i></div><small>'+z.desc+'　·　种子 '+z.seed+'　·　暂选第 '+z.best+' 轮　·　最低 20% 验证损失 '+fix(z.loss,4)+'</small><div class="stats">'+['定位','程度','健康误报','两端轻伤漏检','两端轻伤判对'].map((k,i)=>'<span>'+k+' <strong>'+fix(a[i])+'%</strong>'+diff44(z,i,a[i])+'</span>').join('')+'</div><div class="pair">'+graph(z,0)+graph(z,1)+'</div></section>'}).join('')
+ table44render()
+}
+const names44=['模型与数据集','种子','进度','选用轮','最低损失','定位 %','程度 %','健康误报 %','两端漏检 %','两端判对 %','四档提升']
+const directions44=[1,1,-1,1,1,-1,-1,1,1,-1,-1]
+const row44=z=>z.id+'-'+z.dom+'-'+z.seed
+let col44=-1,dir44=1,domain44='',only44=false
+try{
+ const st=JSON.parse(localStorage.getItem('x44-sorts-v1')||'null')
+ if(st&&Number.isInteger(st.col)&&st.col>=-1&&st.col<11&&[1,-1].includes(st.dir)&&['','DSA','DSB'].includes(st.domain)){
+  col44=st.col;dir44=st.dir;domain44=st.domain;only44=st.only===true
+ }
+}catch{}
+function remember44(){
+ try{localStorage.setItem('x44-sorts-v1',JSON.stringify({col:col44,dir:dir44,domain:domain44,only:only44}))}catch{}
+ table44render();E('all').scrollTop=0
+}
+function sort44(k){
+ dir44=k===col44?-dir44:directions44[k];col44=k;remember44()
+}
+function filter44(d,only){domain44=d;only44=only;remember44()}
+function reset44(){col44=-1;dir44=1;domain44='';only44=false;remember44()}
+function table44render(){
+ const box=E('all'),focus=box.contains?.(document.activeElement)?document.activeElement?.dataset?.key:null
+ const label=z=>z.id+' '+z.dom
+ const byName=(a,b)=>label(a).localeCompare(label(b),'en',{numeric:true})||a.seed-b.seed
+ const get=z=>col44===10?wins44(z)?.up:col44<5?[label(z),z.seed,z.epoch,z.best,z.loss][col44]:z.v?exact(z.v[noise])[col44-5]:null
+ const list=current.rows.filter(z=>(!domain44||z.dom===domain44)&&(!only44||z.status==='完成'))
+ const ranks={'训练中':0,'完成':1,'待训练':2}
+ list.sort((a,b)=>{
+  if(col44<0)return ranks[a.status]-ranks[b.status]||(b.time||'').localeCompare(a.time||'')||byName(a,b)
+  const x=get(a),y=get(b)
+  if(x==null||y==null)return Number(x==null)-Number(y==null)||byName(a,b)
+  return dir44*(col44===0?x.localeCompare(y,'en',{numeric:true}):x-y)||byName(a,b)
+ })
+ for(const d of ['','DSA','DSB']){
+  let el=E('dom'+(d||'Both'));el.className=domain44===d?'sel':'';el.setAttribute?.('aria-pressed',String(domain44===d))
+ }
+ E('finished44').checked=only44
+ E('summary44').textContent=rates[noise]+'% 噪声　·　'+list.length+' 项　·　'+(col44<0?'训练中优先，按最近更新排列':names44[col44].replace(' %','')+' '+(dir44>0?'升序 ↑':'降序 ↓'))
+ const head=names44.map((t,k)=>{
+  const cur=col44===k,next=cur?-dir44:directions44[k]
+  return '<th scope="col"'+(cur?' aria-sort="'+(dir44>0?'ascending':'descending')+'"':'')+'><button type="button" class="sort44" data-key="'+k+'" onclick="sort44('+k+')" title="按'+t+(next>0?'升序':'降序')+'排列">'+t+'<span class="arr" aria-hidden="true">'+(cur?(dir44>0?'↑':'↓'):'↕')+'</span></button></th>'
+ }).join('')
+ const rows=list.map(z=>'<tr data-row="'+row44(z)+'" class="'+(z.status==='训练中'?'active':z.id==='X44'?'ref':'')+'">'+['<button type="button" class="pinbutton" title="固定到页面顶部" onclick="pin44(this.closest(&quot;tr&quot;).dataset.row)">'+z.id+' · '+z.dom+'</button><small>'+z.desc+'</small>',z.seed,z.status+' '+z.epoch+'/200',z.best??'—',z.v?fix(z.loss,4):'—',...(z.v?exact(z.v[noise]).slice(0,5).map((a,i)=>fix(a)+diff44(z,i,a)):Array(5).fill('—')),winText44(z),z.report?'<a href="'+z.report+'">图表</a>':'—'].map(a=>'<td>'+a+'</td>').join('')+'</tr>').join('')
+ const body=rows||'<tr><td colspan="12">此条件下暂无已完成的配置。</td></tr>'
+ const html='<table aria-label="X44 各配置验证表现"><thead><tr>'+head+'<th scope="col">详情</th></tr></thead><tbody>'+body+'</tbody></table>'
+ if(box._rendered44===html)return
+ const x=box.scrollLeft,y=box.scrollTop
+ box.innerHTML=html;box._rendered44=html;box.scrollLeft=x;box.scrollTop=y
+ if(focus!=null)box.querySelector('[data-key="'+focus+'"]')?.focus({preventScroll:true})
+}
+function load(){let s=document.createElement('script');s.src='progress44.js?t='+Date.now();s.onload=()=>s.remove();s.onerror=()=>{s.remove();E('stamp').innerHTML='暂时无法刷新，请查看全部训练记录'};document.head.appendChild(s)}
+let pick44=''
+function saveView44(){
+ try{localStorage.setItem('x44-view-v1',JSON.stringify({noise,pick44}))}catch{}
+ if(typeof history!=='undefined')try{
+  const frag=pick44?'#'+pick44+'-'+rates[noise]:'#noise-'+rates[noise]
+  history.replaceState(null,'',frag)
+ }catch{}
+}
+function readView44(){
+ try{
+  let pref=JSON.parse(localStorage.getItem('x44-view-v1')||'null')
+  if(pref&&[0,1,2,3].includes(pref.noise)&&typeof pref.pick44==='string'){
+   noise=pref.noise;pick44=pref.pick44
+  }
+ }catch{}
+ const match=typeof location!=='undefined'&&/^#(X44[A-Z0-9]*(?:-DS[AB]-[0-9]+)?|noise)-(0|5|10|20)$/i.exec(location.hash)
+ if(match){noise=rates.indexOf(+match[2]);pick44=match[1].toUpperCase()==='NOISE'?'':match[1].toUpperCase()}
+ E('search44').value=pick44.split('-')[0]
+}
+function changeNoise44(i){noise=i;saveView44();render()}
+function pin44(key,n){
+ if(n!=null)noise=rates.indexOf(n)
+ choose44(key);if(typeof window!=='undefined')window.scrollTo({top:0,behavior:'smooth'})
+}
+function choose44(v){
+ let k=v.trim().toUpperCase().replace(/\s/g,'')
+ if(k&&!k.startsWith('X44'))k='X44'+k
+ pick44=k;E('search44').value=k.split('-')[0];saveView44();render()
+}
+function showPicked44(){
+ const opts=[...new Set(current.rows.map(q=>q.id))].sort().map(m=>'<option value="'+m+'"></option>').join('')
+ if(E('datalist44').innerHTML!==opts)E('datalist44').innerHTML=opts
+ let pick=E('pickresult')
+ if(!pick44){pick.innerHTML='';return}
+ const rows=current.rows.filter(q=>row44(q)===pick44||q.id===pick44)
+ if(!rows.length){pick.innerHTML='<small>未找到此型号，请选下拉列表中的完整编号。</small>';return}
+ pick.innerHTML=rows.map(z=>{
+  const top='<div class="result44"><h2>固定查看　'+z.id+' · '+z.dom+'　'+rates[noise]+'% 噪声　'+z.status+' '+z.epoch+'/200'+(z.report?'<a href="'+z.report+'">曲线与混淆矩阵 →</a>':'')+'</h2>'
+  if(!z.v)return top+'<small>等待首轮记录</small></div>'
+  const a=exact(z.v[noise]),b0=reference(z),b=b0?exact(b0.v[noise]):[]
+  return top+'<div class="stats">'+['定位','程度','健康误报','两端轻伤漏检','两端轻伤判对'].map((k,i)=>'<span>'+k+' <strong>'+fix(a[i])+'%</strong>' +diff44(z,i,a[i])+'</span>').join('')+'</div><small>'+z.desc+'　·　种子 '+z.seed+'　·　'+(z.status==='完成'?'选用':'暂选')+'第 '+z.best+' 轮　·　20% 最低联合损失 '+fix(z.loss,4)+'　·　'+(z.status==='完成'?'选用轮':'当前轮')+'与原版同档差值，不受下方筛选影响</small></div>'
+ }).join('')
+}
+readView44()
+if(typeof window!=='undefined')window.addEventListener('hashchange',()=>{readView44();if(current)render()})
+load();setInterval(load,5000)
+</script></html>

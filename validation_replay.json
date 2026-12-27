@@ -1,0 +1,195 @@
+{
+  "time": "2026-12-27T13:05:20",
+  "selection": "Validation replay only",
+  "seed": 3217,
+  "models": {
+    "DSA_joint": {
+      "folder": "runs/X44N09/DSA_joint_3217",
+      "epoch": 191,
+      "init": "ef9a1fe9904b2036e69754e29ebbb3efb097e36956c3e8d17dce5d89d3ed4bca",
+      "checkpoint": "b1331b6ab68284357c05b61547f43c5e590800f44632cad8eb4e55576399a6e9",
+      "parameters": 640014,
+      "file_hash": {
+        "best.pt": "e4d4f1a7f32588983a39d4dab4d8a00f5006abf742e9decadcdfec25c95472fb",
+        "config.json": "7aca632f09ef497f54ffa4c722d65fc85d6e135487321001ff2fa1da18452e8a",
+        "result.json": "271ddcb3de2244a9d92418d623431e3c512e40100b8d912ce229472916001694",
+        "history.csv": "396510d393c61799515bcaa25b4db8da2ef4af8fcf0327a156b7891107da08e3"
+      },
+      "manifest_sha256": "3a1c8fc27f9d7962804075469898dc8ccee93bdddf77eae0f5c03e7df6523d1e"
+    },
+    "DSB_joint": {
+      "folder": "runs/X44N09/DSB_joint_3217",
+      "epoch": 195,
+      "init": "ef9a1fe9904b2036e69754e29ebbb3efb097e36956c3e8d17dce5d89d3ed4bca",
+      "checkpoint": "85eedda5ba7c1689b101edc429e31d7b0ada3c2a50a4fe15e1ff566c927a6579",
+      "parameters": 640014,
+      "file_hash": {
+        "best.pt": "74518e146bfdf8be4eb5de44450b51f6280cca04ac506488ba21daf8d4618ce2",
+        "config.json": "60497c8b5e661161b99d54a06e02f1fd58ab77fab12f4e9ee88374d46278c394",
+        "result.json": "e46ac0c3b4199bc291249a05ff2829198697cc403b5d38c8daddf90da89bbec6",
+        "history.csv": "e88e51aef173c52db8a689d41321e70d39c520560677c08f43f72e18bb05dea3"
+      },
+      "manifest_sha256": "3a1c8fc27f9d7962804075469898dc8ccee93bdddf77eae0f5c03e7df6523d1e"
+    },
+    "steel": {
+      "folder": "runs/X44N09-R56/steel_3217",
+      "epoch": 137,
+      "init": "c0e7bc24787daec27ec6ee7aa07401879dc1696d006473d9f41d2f8ad88484a1",
+      "checkpoint": "cc2ad81c7409b84e00e4369f3e8e194d08adf79b5708f7a8e98c6dacfb094e2e",
+      "parameters": 618964,
+      "file_hash": {
+        "best.pt": "4d348ba5a45b18723145cd3bce021a3a08bf8e7cac1d3fa9165577b6f2bbefa0",
+        "config.json": "942ef0c1f418e6332945229fb2ca32ab75cacab5a240ae352cb059678dff7b94",
+        "result.json": "31baac72129060afdee136eecc87fc3b6991a3b694d8841408148f56d87a90a9",
+        "history.csv": "ab9cf52bd349a7d951ca07d4b8acebb95ceaac4dddf700943aa4b8ec1c09c283"
+      },
+      "manifest_sha256": "7200db2b08531d1cf5bde7d12e586e3145a543b9c563e959c37ace720dbbd9c4"
+    },
+    "plate_joint": {
+      "folder": "runs/X44N09-R56/plate_joint_3217",
+      "epoch": 146,
+      "init": "d903ee51cb86b7c84344a72724194890b105b71fdb670187b9b860563e1642ec",
+      "checkpoint": "a4307d62e23a5023395c2ec0efc60217019b09b9098cee736c3bafc69949c4ce",
+      "parameters": 638462,
+      "file_hash": {
+        "best.pt": "e708132bb1d01168bdca610fd2fb43e740922f9bf530aa5598494b9726ca1ff4",
+        "config.json": "b69c2ce76659c21e480566b9705be089f5b165c29da3af9e26c026f93449db71",
+        "result.json": "a9b1e8d865e3835ef240cd50b67dd9a57dcbf6d75aa12a6285d6d5b31820a4b1",
+        "history.csv": "2de15736ab46d946afd5a2aaf95a897a8595b07b19086bd9e9b8e8a708e4136f"
+      },
+      "manifest_sha256": "8a57b4bd665bb69974956a6544d19208460dbdb171d056add2daf6bf1633f0be"
+    }
+  },
+  "data": {
+    "DSA": {
+      "records": 64000,
+      "vehicle_groups": 8000,
+      "sizes": [
+        38400,
+        12800,
+        12800
+      ],
+      "overlap": 0
+    },
+    "DSB": {
+      "records": 64000,
+      "vehicle_groups": 8000,
+      "sizes": [
+        38400,
+        12800,
+        12800
+      ],
+      "overlap": 0
+    },
+    "steel": {
+      "records": 240,
+      "sizes": {
+        "train": 144,
+        "test": 48,
+        "val": 48
+      },
+      "shared_healthy": 80
+    },
+    "plate_joint": {
+      "records": 1040,
+      "sizes": {
+        "test": 208,
+        "train": 624,
+        "val": 208
+      },
+      "shared_healthy": 80
+    }
+  },
+  "time_axis": {
+    "DSA": {
+      "n": 38400,
+      "hz_min": 1024.0000252519792,
+      "hz_max": 1024.157325930989,
+      "lower": 0.7664231174302264,
+      "upper": 0.7664235931853381,
+      "minimal_rational": "105/137",
+      "max_abs_phase_error": 0.4963503649651102,
+      "val_n": 12800,
+      "val_outside": 0
+    },
+    "DSB": {
+      "n": 38400,
+      "hz_min": 256.0000063129948,
+      "hz_max": 256.1580162929763,
+      "lower": 0.7664224025124313,
+      "upper": 0.7664242728184554,
+      "minimal_rational": "105/137",
+      "max_abs_phase_error": 0.49635036496374596,
+      "val_n": 12800,
+      "val_outside": 0
+    }
+  },
+  "metric": "20% validation mean head CE only for simulations. Unaugmented validation CE for field. First minimum. No test scores.",
+  "decision": "argmax; mask grade on predicted healthy; report raw grade on true damage separately",
+  "inference": "one passage / one forward / one fixed checkpoint per dataset",
+  "architecture": {
+    "epochs": 200,
+    "samples": 128,
+    "kernel": 24,
+    "stride": 4,
+    "bins": 32,
+    "stem": 96,
+    "width": 48,
+    "conv": 3,
+    "blocks": 0,
+    "memory": "none",
+    "hidden": 192,
+    "head": 96,
+    "center": false,
+    "norm": "all",
+    "clock": "condition",
+    "geometric": true,
+    "latent": 8,
+    "conditional": 4,
+    "refine": 0,
+    "conditional_level": "chain",
+    "sign1": "blend",
+    "sign2": "blend",
+    "reliability": "both"
+  },
+  "replay": {
+    "trunk_dimensions_identical": true,
+    "trunk_parameters": 600145,
+    "max_single_batch_logit_difference": 2.6702880859375e-05,
+    "max_zero_pad_difference": 1.430511474609375e-06
+  },
+  "source": {
+    "align.py": "db366507a094870de00234238821f02b5635d0c99429969697e5237fe38ddfae",
+    "background.py": "a50d7c06e2aafacc12a229f789a5511e2652cf3ccbc24488814323d8974e2973",
+    "bilinear.py": "ba438634cfec04566b10464ebbf5161f76cc61a09be52a9fb3450f7893842688",
+    "calibration.py": "149392f12dea1f1f7cce15df8a40109c6d90c82d31fd395c8f78c3cab174cd62",
+    "conditioned.py": "d154702b56cf408f9068dea51d8aa5b056dfb44d03844f6c317792246baa834b",
+    "data.py": "378d77a2b3ac1ea77cd88ff0d1a4487939d80376734ca7d1b40fe51fec75c19d",
+    "dynamic.py": "ac092435e0e79fdead00a9a043f073f3f28c3a511a8a2cf41c256532ad1cab4e",
+    "endpoint.py": "d2a0843cf5952ab8c4d54bef5ceb75374919e3fbdd3182ab5c52dcedbafdb793",
+    "field_scale.py": "74ef1638bf1d6df5dab75df81202e29a01960d8ff9cc9ea0dfb43e9d94cf1756",
+    "final_eval.py": "7ce1138055b9e743c1388ffcca78b4a6170fe043c312ee9587bc8b51f4461535",
+    "fitting.py": "593ebd32a18ba61ce236d2e8c62f12d56f3a0b66f2f8f25f2fdca49a6035cb12",
+    "h44.py": "94603a4d3d3e7d37828c869721106cdcafd4317863df16b13ea809d7229b4cc1",
+    "joint.py": "3b3e942accc165b148e0d89b4b7c3327d9a6be5b4a8368092e61a10400fa8af1",
+    "joint_model.py": "6174f41ce020eee48b3e5bc66ad024b5d03c66194787078b58b0f97559e234ca",
+    "measured.py": "06a6be75955074f045a79b8939cf70d4f84470ce01a40ab2644b8aa4cb4e559e",
+    "model.py": "2b6f5cd038630d74d93b8be44324559f1349744bc9aa0ef2aece8cb696fb41bd",
+    "ordered.py": "83594fe8081339a1f043e5f694236d362fc7bbcbf48ce4566628092d493568a0",
+    "p44.py": "26fc2f5b611dea64fcc4526c636e7dd5bb5df72287e4fa0ecbc7bdcf3acd85ca",
+    "precise_grid.py": "0731b3d0905add5721ef31ccc440d08e9c6e8742326796d4d22541f09d498006",
+    "q44.py": "9a05820dd7f7338a84c9d670460ddbf0890dff20cd5458b618f3e2afb6a73f56",
+    "regularize.py": "47de70417496041587b9f90ef337491cbe53be8479362d75d9b2bfb2b6c97003",
+    "reg_extra.py": "e085f46bc70178d02279cdc5e7c26cfa812b1c6d2674b3a368eb883337d0b94d",
+    "reliability.py": "7e8f10c99d6271371636b9155e02baf56d23d1611b6df0847115da1d4bf303b7",
+    "robust.py": "a336b7af6b74a1795c577918fe2a9418c79b7c5de019ca0253842fad7fdf7550",
+    "routing.py": "66ed9bc4ab4c86cdc9d7961403c781ab25103398e0f803a47ab64781bb868c25",
+    "settings.py": "e0011fca66e8d7140e519c7eca5d6ad68cafdf193af0707bdb8fa04aec10d38a",
+    "single_trip.py": "1645e51e299c517595f2a6e8586251b65f25d6c3523d33dc8ada432c7153318e",
+    "temporal_basis.py": "a27f566d91233d799def0cd489fbb61b8367da7d9699d7e899fb3337d7fb8078",
+    "timing.py": "9536b3a3468b654741602b261e41183af2447e50d1411e9d6d36366fa3c16a16",
+    "train.py": "2de274001d925485180ef3fe3f00bc94b750be17580fd93952bf9dab9a3446f7",
+    "x44noise.py": "1f1ea9399223b450b00a18f8a8ec4d6574cffbb0e39b3e2b5fd85ef6af35e1ff",
+    "xgrid.py": "a9a6a4ba820f55cfb9e9154b3e20647df27e61451d8f2952b3b2fb2fe790bf9f"
+  }
+}

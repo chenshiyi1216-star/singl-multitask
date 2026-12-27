@@ -1,0 +1,34 @@
+[
+  {
+    "key": "DSA_joint",
+    "name": "X44N09",
+    "events": 32,
+    "decisions": 64,
+    "changed": 0,
+    "max_probability_change": 0.010729193687438965
+  },
+  {
+    "key": "DSB_joint",
+    "name": "X44N09",
+    "events": 32,
+    "decisions": 64,
+    "changed": 0,
+    "max_probability_change": 0.00934252142906189
+  },
+  {
+    "key": "steel",
+    "name": "X44N09-R56",
+    "events": 32,
+    "decisions": 32,
+    "changed": 0,
+    "max_probability_change": 0.00012597441673278809
+  },
+  {
+    "key": "plate_joint",
+    "name": "X44N09-R56",
+    "events": 32,
+    "decisions": 64,
+    "changed": 0,
+    "max_probability_change": 0.0007914602756500244
+  }
+]

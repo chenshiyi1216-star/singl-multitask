@@ -1,0 +1,58 @@
+{
+  "task": "DSA_joint",
+  "folder": "runs/X44N09/DSA_joint_3217",
+  "data": "test",
+  "metrics": {
+    "0": {
+      "loc": 0.963125,
+      "level": 0.9766964285714286,
+      "all_right": 0.95109375,
+      "both_damaged": 0.9458035714285714,
+      "grade_reported_right": 0.9475,
+      "fp": 0.011875,
+      "miss": 0.3025,
+      "edge_recall": 0.69125,
+      "edge_wrong": 0.00625
+    },
+    "5": {
+      "loc": 0.957734375,
+      "level": 0.9700892857142858,
+      "all_right": 0.940703125,
+      "both_damaged": 0.9352678571428571,
+      "grade_reported_right": 0.9380357142857143,
+      "fp": 0.02125,
+      "miss": 0.32,
+      "edge_recall": 0.6725,
+      "edge_wrong": 0.0075
+    },
+    "10": {
+      "loc": 0.936796875,
+      "level": 0.945625,
+      "all_right": 0.9009375,
+      "both_damaged": 0.8974107142857143,
+      "grade_reported_right": 0.9059821428571428,
+      "fp": 0.074375,
+      "miss": 0.3575,
+      "edge_recall": 0.6125,
+      "edge_wrong": 0.03
+    },
+    "20": {
+      "loc": 0.857109375,
+      "level": 0.8713392857142858,
+      "all_right": 0.77640625,
+      "both_damaged": 0.776875,
+      "grade_reported_right": 0.8165178571428572,
+      "fp": 0.226875,
+      "miss": 0.42,
+      "edge_recall": 0.43625,
+      "edge_wrong": 0.14375
+    }
+  },
+  "outputs": {
+    "test_0.npz": "a5e27d73de409a673f2d7c5435e78cf2c5d03866ff9d9e27850bcac7d2df057c",
+    "test_5.npz": "a67ceba39a6212c9ff010ba37433a7ac8021c43f73de7c9aa167d30dbee9efcd",
+    "test_10.npz": "8f7ea637d64aee2f3c4535276b2ef168c2b4883070d8ee4af5c7d594932aefda",
+    "test_20.npz": "720da7e3440cd9a7eba94f93ebffd9685a254ba545fc5c5634c5fe7c902717b8"
+  },
+  "locked": "3aab2a5f2839fbbfc347eb48ed483743e536a959082f5e38a4f009652c597c68"
+}

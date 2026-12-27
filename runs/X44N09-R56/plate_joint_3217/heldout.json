@@ -1,0 +1,19 @@
+{
+  "task": "plate_joint",
+  "folder": "runs/X44N09-R56/plate_joint_3217",
+  "data": "test",
+  "metrics": {
+    "raw": {
+      "loc": 0.8461538461538461,
+      "level": 0.9479166666666666,
+      "all_right": 0.8365384615384616,
+      "both_damaged": 0.8333333333333334,
+      "grade_reported_right": 0.9427083333333334,
+      "fp": 0.125
+    }
+  },
+  "outputs": {
+    "test_raw.npz": "23e3a71571be6470ca6c5852cce6419fbe87f79e639e8e629a6b1c728762361d"
+  },
+  "locked": "3aab2a5f2839fbbfc347eb48ed483743e536a959082f5e38a4f009652c597c68"
+}

@@ -1,0 +1,149 @@
+{
+  "DSA_joint": {
+    "task": "DSA_joint",
+    "folder": "runs/X44N09/DSA_joint_3217",
+    "data": "val",
+    "metrics": {
+      "0": {
+        "loc": 0.97234375,
+        "level": 0.9866071428571429,
+        "all_right": 0.964453125,
+        "both_damaged": 0.9609821428571429,
+        "grade_reported_right": 0.9614285714285714,
+        "fp": 0.01125,
+        "miss": 0.27625,
+        "edge_recall": 0.72125,
+        "edge_wrong": 0.0025
+      },
+      "5": {
+        "loc": 0.9675,
+        "level": 0.9799107142857143,
+        "all_right": 0.95390625,
+        "both_damaged": 0.9500892857142857,
+        "grade_reported_right": 0.9516071428571429,
+        "fp": 0.019375,
+        "miss": 0.29625,
+        "edge_recall": 0.69625,
+        "edge_wrong": 0.0075
+      },
+      "10": {
+        "loc": 0.942890625,
+        "level": 0.9566071428571429,
+        "all_right": 0.911484375,
+        "both_damaged": 0.91,
+        "grade_reported_right": 0.9192857142857143,
+        "fp": 0.078125,
+        "miss": 0.3475,
+        "edge_recall": 0.615,
+        "edge_wrong": 0.0375
+      },
+      "20": {
+        "loc": 0.865078125,
+        "level": 0.8836607142857142,
+        "all_right": 0.79,
+        "both_damaged": 0.7917857142857143,
+        "grade_reported_right": 0.8350892857142858,
+        "fp": 0.2225,
+        "miss": 0.375,
+        "edge_recall": 0.46,
+        "edge_wrong": 0.165
+      }
+    },
+    "outputs": {
+      "val_0.npz": "e79911296127126cca201c7de7abf9f4f7a661c239cfd32d942877755f127fdc",
+      "val_5.npz": "8e197b1b1dd9d42e4f65c682013b2a79b1706a1b2af90c89baa02a9f87e75c2d",
+      "val_10.npz": "a3b2612e1e6560299d6b024624d3a293631002a9e2b9dece9cefc19c45c581c4",
+      "val_20.npz": "ec37cac32f8350c00fd642f7904569ba0c4b43771e8d4e3464a03b577b6c4cb7"
+    }
+  },
+  "DSB_joint": {
+    "task": "DSB_joint",
+    "folder": "runs/X44N09/DSB_joint_3217",
+    "data": "val",
+    "metrics": {
+      "0": {
+        "loc": 0.963359375,
+        "level": 0.9825,
+        "all_right": 0.952265625,
+        "both_damaged": 0.9480357142857143,
+        "grade_reported_right": 0.9498214285714286,
+        "fp": 0.018125,
+        "miss": 0.35875,
+        "edge_recall": 0.63875,
+        "edge_wrong": 0.0025
+      },
+      "5": {
+        "loc": 0.946953125,
+        "level": 0.9658035714285714,
+        "all_right": 0.923125,
+        "both_damaged": 0.9203571428571429,
+        "grade_reported_right": 0.9266964285714285,
+        "fp": 0.0575,
+        "miss": 0.4075,
+        "edge_recall": 0.565,
+        "edge_wrong": 0.0275
+      },
+      "10": {
+        "loc": 0.89609375,
+        "level": 0.9194642857142857,
+        "all_right": 0.841796875,
+        "both_damaged": 0.8396428571428571,
+        "grade_reported_right": 0.8675,
+        "fp": 0.143125,
+        "miss": 0.47125,
+        "edge_recall": 0.4425,
+        "edge_wrong": 0.08625
+      },
+      "20": {
+        "loc": 0.793203125,
+        "level": 0.813125,
+        "all_right": 0.688203125,
+        "both_damaged": 0.6799107142857143,
+        "grade_reported_right": 0.7489285714285714,
+        "fp": 0.25375,
+        "miss": 0.5025,
+        "edge_recall": 0.31125,
+        "edge_wrong": 0.18625
+      }
+    },
+    "outputs": {
+      "val_0.npz": "a6b2b4533fc8edc682da4e1707cd93564ea7ed655ea3a847082a0e634ac0d071",
+      "val_5.npz": "08691617e2ccd65bc845b6a3ded1b19eb4242b12e35d08aa796dfde25abd38a8",
+      "val_10.npz": "159224336eae92c400865671978239927a698425b4ec5686dd5caba108efcdab",
+      "val_20.npz": "4aefc7496abdd8dca82b1229dd47c68bf22fd2deb7e7b03fe539b9229a4ce2bb"
+    }
+  },
+  "steel": {
+    "task": "steel",
+    "folder": "runs/X44N09-R56/steel_3217",
+    "data": "val",
+    "metrics": {
+      "raw": {
+        "state": 0.8125,
+        "fp": 0.1875,
+        "minor_miss": 0.1875
+      }
+    },
+    "outputs": {
+      "val_raw.npz": "97777635c3ff5ed9e172ea46b62966ea565636ca46df5e57e24ff23f556db9e8"
+    }
+  },
+  "plate_joint": {
+    "task": "plate_joint",
+    "folder": "runs/X44N09-R56/plate_joint_3217",
+    "data": "val",
+    "metrics": {
+      "raw": {
+        "loc": 0.8173076923076923,
+        "level": 0.9427083333333334,
+        "all_right": 0.7884615384615384,
+        "both_damaged": 0.7916666666666666,
+        "grade_reported_right": 0.9427083333333334,
+        "fp": 0.25
+      }
+    },
+    "outputs": {
+      "val_raw.npz": "92aaa66905d3c578ed039398e8f59e2f6469763ab33dfdb0efc4916208e4d6a9"
+    }
+  }
+}

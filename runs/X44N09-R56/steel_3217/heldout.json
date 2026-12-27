@@ -1,0 +1,16 @@
+{
+  "task": "steel",
+  "folder": "runs/X44N09-R56/steel_3217",
+  "data": "test",
+  "metrics": {
+    "raw": {
+      "state": 0.8125,
+      "fp": 0.125,
+      "minor_miss": 0.125
+    }
+  },
+  "outputs": {
+    "test_raw.npz": "c76d84bbdc56ae4dccbdc56b79ff63214dc04df2bc9d1de582dfe190c5902f17"
+  },
+  "locked": "3aab2a5f2839fbbfc347eb48ed483743e536a959082f5e38a4f009652c597c68"
+}

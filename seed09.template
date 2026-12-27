@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X44N09 · 五种子验证</title>
+<style>
+html{scroll-behavior:smooth}body{font:15px/1.74 'Microsoft YaHei',Arial,sans-serif;color:#163349;font-variant-numeric:tabular-nums;max-width:1450px;margin:auto;padding:2vw;background:#f2f6f8}
+header,section{background:white;border-radius:12px;padding:18px 2vw 22px;margin-bottom:16px}header{border-top:5px solid #0a756a}
+h1,h2,h3,p{margin:4px 0 10px}h1{font-size:28px;line-height:1.45}h2{font-size:21px}h3{font-size:16px}a{color:#075f8d}small,.muted,figcaption{color:#536e7d}p{max-width:100ch}
+nav,.tools,.summary{display:flex;align-items:center;gap:8px 17px;flex-wrap:wrap}.summary{align-items:stretch;margin:14px 0;gap:12px}
+.summary div{flex:1 1 225px;background:#edf5f7;border-radius:7px;padding:13px 17px}.summary strong{font-size:25px;color:#0a605a;display:block;line-height:1.55}
+select,button{font:inherit;border-radius:6px;background:white;color:#15455d;border:1px solid #a6bec9;padding:4px 11px;cursor:pointer}button.sel{background:#065e69;color:white}.tools{gap:10px;margin:8px 0 14px}.scroll{overflow:auto}table{border-spacing:0;width:100%;text-align:right;white-space:nowrap}th,td{padding:7px 10px;border-bottom:1px solid #dce6ea}th{font-size:14px;background:#eaf2f6}td:first-child,th:first-child{text-align:left;font-weight:650}tr:hover td{background:#f6f9fa}.p,.q,.eq{display:block;font-size:13px}.p{color:#006c60}.q{color:#aa481c}.eq{color:#687886}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}img{width:100%;height:auto}figure{margin:6px 0 14px}figcaption{font-size:13px}label{white-space:nowrap}summary{color:#096379;cursor:pointer;font-weight:650}
+#grids{border-top:4px solid #185d91}.snap{background:#f5f8fa;border-left:4px solid #0b766c;padding:10px 15px;margin:13px 0}details{margin:8px 0}
+@media(max-width:950px){.pair{grid-template-columns:1fr}h1{font-size:23px}body{font-size:14px}h2{font-size:18px}}
+@media print{body{background:white;padding:0}header,section{break-inside:avoid}.tools,nav{display:none}}
+</style>
+<header><small>27 m · P0 · 单趟多任务 · 仿真验证集</small><h1>五个训练种子下，X44N09 的优势能否复现？</h1>
+<p>与原版逐项比较，N09 在低噪声下更稳定地提高定位和程度识别率。20% 噪声下，DSB 定位五次均值仍为 79.08%，两端轻伤约有一半被判成健康。N09 可以保留为候选，暂不作为两域的最终模型。</p>
+<div class="summary"><div><small>训练完成</small><strong>20 / 20</strong>两种配置 × 两个域 × 五个种子</div><div><small>五次平均准确率高于原版</small><strong>14 / 16</strong>逐档、逐项判断，高低噪声分开看</div><div><small>单次训练比较中 16 项均升</small><strong>1 / 5</strong>只有种子 3217 同时达到</div><div><small>达到 95% 的五次平均准确率</small><strong id="pass95"></strong>覆盖四档定位与程度</div></div>
+<nav><a href="N09五种子验证报告.pdf">九页验证报告</a><a href="#grids">训练曲线与混淆矩阵</a><a href="#classes">逐类精确率与召回率</a><a href="#sides">桥端诊断</a><a href="#fit">拟合与收敛</a><a href="#source">数据和方法</a></nav>
+</header>
+<section><h2>四档表现与同种子差值</h2>
+<div class="tools"><button class="sel" id="fixed" onclick="chooseView(0)">固定验证</button><button id="replay" onclick="chooseView(1)">同档加噪复核</button><label><input type="checkbox" id="minus" onchange="compare()">仅看四个新增种子</label></div>
+<p id="comment"></p><div class="scroll" id="all"></div><small>上行为 N09 均值 ± 样本标准差（%）。下行为相对同种子原版的平均变化（百分点），后面的分数为改善次数。绿色表示改善，橙色表示退步。小于 0.005 个百分点的差值保留三位小数。</small></section>
+<section id="sides"><h2>桥端轻伤被判成健康，还是判错了位置？</h2>
+<p>每域每个种子各有 400 趟 1/8 位置和 400 趟 7/8 位置的 0.1 轻伤。下面三类结果互斥。健康误报在 1,600 趟实际健康记录中计算。</p>
+<div class="scroll" id="edge"></div><div class="snap">20% 下，7/8 端的漏检率均高于 1/8 端。DSA 的 7/8 端漏检率为 50.90%，DSB 为 55.85%。两端轻伤漏检减少也可能伴随错位增加，应结合定位正确率一起看。</div></section>
+<section id="fit"><h2>拟合与收敛</h2><p>每次训练在四档 × 两任务中，取训练与验证交叉熵绝对差最大值，再对五次求均值。N09 的最大准确率差略有缩小，最大损失差略有扩大，尤其需要看高噪声下的定位曲线。</p><div class="scroll" id="gaps"></div><p>10 次 N09 训练的入选轮为第 186 至 199 轮。相对入选轮，第 200 轮联合验证损失高 0.0003 至 0.0033。当前训练上限保留为 200 轮。这里的最大差值是描述性指标，无法单独判定是否过拟合。</p>
+<details><summary>展开分档定位与程度损失、纵轴差百分比</summary><div class="pair"><img src="N09五种子/05_拟合_DSA.svg" loading="lazy" alt="DSA 拟合差"><img src="N09五种子/06_拟合_DSB.svg" loading="lazy" alt="DSB 拟合差"></div></details></section>
+<section id="grids"><h2>查看一次实际训练</h2><div class="tools" id="ctrl">
+<label>配置 <select id="m" onchange="charts()"><option>X44N09</option><option>X44</option></select></label>
+<label>域 <select id="d" onchange="charts()"><option>DSB</option><option>DSA</option></select></label>
+<label>种子 <select id="seed" onchange="charts()"><option>7421</option><option>1901</option><option>9157</option><option>3217</option><option>6283</option></select></label>
+<label>噪声 <select id="n" onchange="charts()"><option value="20">20%</option><option value="10">10%</option><option value="5">5%</option><option value="0">0%</option></select></label></div>
+<div id="sample"></div><p>曲线使用第 0 至 200 轮的实际记录。每张图同时显示训练、验证准确率和损失。表内的固定验证结果来自选用轮，右侧矩阵中数字为单次验证趟数，行是真实类别，列是预测类别。</p>
+<div id="charts"></div><h2 id="classes">逐类精确率、召回率和 F1</h2><p id="classesmode"></p><div id="pr" class="scroll"></div>
+</section>
+<section><h2>同一个种子是否在每项上都赢？</h2><p>先按域、噪声、任务计算每个种子差值，再比较五次均值。7421 曾参与筛选，另外四个种子可用于核对结论是否依赖最初的初始化。</p>
+<div class="pair"><a href="N09五种子/03_定位程度_DSA.svg"><img src="N09五种子/03_定位程度_DSA.svg" loading="lazy" alt="DSA 每次差值"></a><a href="N09五种子/04_定位程度_DSB.svg"><img src="N09五种子/04_定位程度_DSB.svg" loading="lazy" alt="DSB 每次差值"></a></div></section>
+<section id="source"><h2>实验口径与数据下载</h2><p>两域分开训练。结构、输入、任务、划分、验证噪声相同。N09 相对原版将峰值学习率从 0.0016 调至 0.002，批量从 800 调至 600，指数滑动平均中最新参数的比例从 0.07 调到 0.05。200 轮的更新步数从 9,600 增加至 12,800。</p>
+<p>训练仅随机加入 5%、10%、20% 高斯噪声，抽样概率 25%、25%、50%。无噪声记录只做监测。无同车配对、迁移学习或健康加权。程度只统计真实损伤。五个种子复用原验证集，统计结果反映训练随机性。本轮未根据测试结果选模型。</p>
+<nav><a href="X44网络与路线.pdf">网络结构与技术路线</a><a href="N09五种子/分档汇总.csv">分档均值与标准差</a><a href="N09五种子/原始数据.csv">逐次原始值</a><a href="N09五种子/逐种子变化.csv">逐种子对比</a><a href="N09五种子/逐类别汇总.csv">逐类统计</a><a href="N09五种子/逐类别原始值.csv">逐类原始值</a><a href="N09五种子/混淆矩阵长表.csv">混淆矩阵计数</a><a href="N09五种子/核验清单.csv">训练核验清单</a></nav></section>
+<script>
+const runs=@@JSON@@, $=id=>document.getElementById(id), levels=[0,5,10,20],ds=['DSA','DSB'],m0='X44',m1='X44N09',sign=v=>Math.abs(v)<1e-10?'持平':(v<0?'−':'+')+fmt(100*v,Math.abs(v)<.00005?3:2)
+const fmt=(a,n=2)=>(Math.abs(a)+1e-9).toFixed(n),avg=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=v=>Math.sqrt(v.reduce((x,y)=>x+(y-avg(v))**2,0)/(v.length-1))
+const pm=(v,k=100,p=2)=>fmt(avg(v)*k,p)+' ± '+fmt(sd(v)*k,p)
+function table(h,r){return '<table><thead><tr>'+h.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+r.map(z=>'<tr>'+z.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function group(d,m,minus=false){return runs.filter(z=>z.d===d&&z.m===m&&(!minus||z.s!==7421)).sort((a,b)=>a.s-b.s)}
+function list(d,m,n,k,minus=false){return group(d,m,minus).map(z=>z.v[n][k])}
+function comp(d,n,k,minus=false){
+ let a=list(d,m1,n,k,minus),b=list(d,m0,n,k,minus),v=a.map((t,i)=>t-b[i]),diff=avg(v),inv=[3,4,10,11,14,15].includes(k)
+ let count=v.filter(t=>inv?t< -1e-10:t>1e-10).length
+ return pm(a)+'<span class="'+(Math.abs(diff)<1e-10?'eq':((inv?diff<0:diff>0)?'p':'q'))+'">'+sign(diff)+'　'+count+'/'+a.length+'</span>'
+}
+let mode=0
+function chooseView(v){mode=v;compare()}
+function compare(){
+ const minus=$('minus').checked
+ $('fixed').className=mode?'':'sel';$('replay').className=mode?'sel':''
+ let keys=mode?[12,13,14,15]:[0,1,3,4,5,2]
+ $('comment').textContent=(minus?'1901、9157、3217、6283 四个新增种子。':'7421、1901、9157、3217、6283 五个种子。')+(mode?'五次同档加噪复核每个模型，0% 只算一次。先在同档内求均值，再统计训练种子之间的差异。':'同一噪声档使用相同的固定输入，完全正确要求健康判对，或位置与程度同时判对。')
+ $('all').innerHTML=table(['域','噪声','定位 %','程度 %','健康误报 %','两端漏检 %',...(mode?[]:['两端判对 %','完全正确 %'])],ds.flatMap(d=>levels.map(n=>[d,n+'%',...keys.map(k=>comp(d,n,k,minus))])))
+}
+function stat(){
+ let vals=ds.flatMap(d=>levels.flatMap(n=>[0,1].map(k=>avg(list(d,m1,n,k)))))
+ $('pass95').textContent=vals.filter(x=>x>=.95).length+' / 16'
+ $('edge').innerHTML=table(['域','噪声','1/8 漏检 %','7/8 漏检 %','合计漏检 %','错位 %','两端判对 %','健康误报 %'],ds.flatMap(d=>levels.map(n=>[d,n+'%',...[10,11,4].map(k=>comp(d,n,k)),pm(group(d,m1).map(z=>1-z.v[n][4]-z.v[n][5])),comp(d,n,5),comp(d,n,3)])))
+ $('gaps').innerHTML=table(['域','配置','最大损失差','最大准确率差（百分点）','20% 联合验证损失','入选轮范围'],ds.flatMap(d=>[m0,m1].map(m=>{
+ const a=group(d,m),ep=a.map(z=>z.ep);return [d,m,pm(a.map(z=>z.gap),1,4),pm(a.map(z=>z.agap),1),pm(a.map(z=>(z.v[20][7]+z.v[20][9])/2),1,4),Math.min(...ep)+'–'+Math.max(...ep)]})))
+}
+function charts(){
+ const d=$('d').value,s=+$('seed').value,m=$('m').value,n=+$('n').value
+ const a=group(d,m),z=a.find(z=>z.s===s),v=z.v[n]
+ $('sample').innerHTML='<div class="snap"><b>'+m+' · '+d+' · '+s+' · '+n+'% 噪声　选用第 '+z.ep+' 轮</b>　定位 '+fmt(100*v[0])+'%　程度 '+fmt(100*v[1])+'%　<a href="'+z.folder+'/validation.html">该次完整记录</a>　<a href="'+z.folder+'/history.csv">201 行训练记录</a></div>'
+ $('charts').innerHTML=['loc','level'].map((t,i)=>'<div class="pair">'+['fit','val'].map((p,j)=>{let u=z.folder+'/'+p+'_'+t+'_'+n+'.svg',text=(i?'程度':'定位')+' · '+(j?'混淆矩阵':'训练过程')+' · '+n+'% 噪声';return '<figure><a href="'+u+'"><img src="'+u+'" alt="'+text+'"></a><figcaption>'+text+'　点击放大</figcaption></figure>'}).join('')+'</div>').join('')
+ $('classesmode').textContent=m+' · '+d+' · '+n+'% 噪声。正确趟数和前三项指标来自当前种子 '+s+'。最后两列为同一配置五个种子的均值和样本标准差。'
+ $('pr').innerHTML=table(['任务','类别','正确 / 实际','精确率 %','召回率 %','F1 %','五次精确率 %','五次召回率 %'],z.cl.filter(v=>v[0]===n).map(b=>[(b[1]==='loc'?'定位':'程度'),b[2],b[4]+' / '+b[3],...b.slice(5).map(x=>fmt(100*x)),...[5,6].map(k=>pm(a.map(u=>u.cl.find(row=>row[0]===n&&row[1]===b[1]&&row[2]===b[2])[k])))]))
+}
+stat();compare();charts()
+</script></html>

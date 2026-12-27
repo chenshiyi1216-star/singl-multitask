@@ -1,0 +1,90 @@
+{
+  "splits": {
+    "DSA": {
+      "records": 64000,
+      "vehicle_groups": 8000,
+      "sizes": [
+        38400,
+        12800,
+        12800
+      ],
+      "overlap": 0
+    },
+    "DSB": {
+      "records": 64000,
+      "vehicle_groups": 8000,
+      "sizes": [
+        38400,
+        12800,
+        12800
+      ],
+      "overlap": 0
+    },
+    "steel": {
+      "records": 240,
+      "sizes": {
+        "train": 144,
+        "test": 48,
+        "val": 48
+      },
+      "shared_healthy": 80
+    },
+    "plate_joint": {
+      "records": 1040,
+      "sizes": {
+        "test": 208,
+        "train": 624,
+        "val": 208
+      },
+      "shared_healthy": 80
+    }
+  },
+  "area": {
+    "max_alignment_abs_error": 5.960464477539063e-08,
+    "max_covariance_abs_error": 6.95181169296788e-08
+  },
+  "healthy_severity_gradient": 0.0,
+  "charts": {
+    "runs": 35,
+    "confusion_matrices": 172,
+    "svg_files": 230
+  },
+  "trunks": {
+    "U01": {
+      "trunk_dimensions_identical": true,
+      "trunk_parameters": 89792,
+      "max_single_batch_logit_difference": 2.574920654296875e-05,
+      "max_zero_pad_difference": 1.6689300537109375e-06
+    },
+    "U02": {
+      "trunk_dimensions_identical": true,
+      "trunk_parameters": 166720,
+      "max_single_batch_logit_difference": 5.0067901611328125e-06,
+      "max_zero_pad_difference": 6.854534149169922e-07
+    },
+    "U03": {
+      "trunk_dimensions_identical": true,
+      "trunk_parameters": 164544,
+      "max_single_batch_logit_difference": 1.9073486328125e-06,
+      "max_zero_pad_difference": 7.152557373046875e-07
+    },
+    "U04": {
+      "trunk_dimensions_identical": true,
+      "trunk_parameters": 160448,
+      "max_single_batch_logit_difference": 1.017749309539795e-05,
+      "max_zero_pad_difference": 7.152557373046875e-07
+    },
+    "U05": {
+      "trunk_dimensions_identical": true,
+      "trunk_parameters": 160448,
+      "max_single_batch_logit_difference": 1.0311603546142578e-05,
+      "max_zero_pad_difference": 5.960464477539062e-07
+    },
+    "U07": {
+      "trunk_dimensions_identical": true,
+      "trunk_parameters": 160448,
+      "max_single_batch_logit_difference": 9.059906005859375e-06,
+      "max_zero_pad_difference": 8.344650268554688e-07
+    }
+  }
+}

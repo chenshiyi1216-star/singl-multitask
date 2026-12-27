@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X44 四档八项对照</title>
+<style>
+body{font:15px/1.7 'Microsoft YaHei',Arial,sans-serif;color:#19354b;background:#f1f5f7;padding:1.6vw;max-width:1510px;margin:auto;font-variant-numeric:tabular-nums}
+header,section{background:white;border-radius:12px;padding:16px 2vw 19px;margin-bottom:14px}
+h1,h2,p{margin:4px 0 9px}h1{font-size:26px}h2{font-size:19px}a{color:#075e87}small,p{color:#4a6475}
+nav,.opts{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin:9px 0}
+button,select{font:inherit;background:white;border:1px solid #94b5c5;padding:4px 10px;border-radius:6px;color:#18445a;cursor:pointer}
+button.sel{background:#075962;color:#fff}button:hover{background:#e4f4f4;color:#124d52}.scroll{overflow:auto;max-height:62vh}
+table{border-collapse:separate;border-spacing:0;text-align:right;width:100%;white-space:nowrap}
+td,th{padding:8px 9px;border-bottom:1px solid #dce6ec}th{background:#eaf1f6;position:sticky;top:0;z-index:1;padding:0}th:first-child,td:first-child{text-align:left;position:sticky;left:0}
+td:first-child{background:white}th:first-child{z-index:3}th button{border:none;border-radius:0;padding:9px;width:100%;text-align:inherit;font-weight:bold;background:transparent}
+.pos{color:#006859;background:#e8f6f0}.neg{color:#a24318;background:#fff2e9}.eq{color:#617886}
+tr.sel td{box-shadow:inset 0 -2px #137681}tr:hover td{box-shadow:inset 0 -2px #7ba6ac}tr.base td{background:#eaf2f8;color:#134e6a;font-weight:bold}
+td button{border:0;padding:0;background:none;font:inherit;text-decoration:underline;color:#12557a}
+b{color:#086860}.detail{border-left:5px solid #128377}.detail th{padding:7px 9px}.detail .scroll{max-height:none}.detail td small{display:block}#state{color:#225668;font-weight:600}
+#explain{max-width:1150px}.subtle{font-size:14px;color:#587284}.nums{display:flex;gap:8px 24px;flex-wrap:wrap;margin:6px 0}.nums strong{display:block;color:#105b64;font-size:23px}.nums span{font-size:14px}
+@media(max-width:840px){body{font-size:14px}h1{font-size:22px}.nums strong{font-size:19px}}
+</style>
+<header><small>单趟多任务　/　完整训练后的验证对照　/　更新于 @@TT@@</small>
+<h1>X44 哪些配置在四档噪声下都提升？</h1>
+<nav><a href="X44实时进度.html">返回 X44 进度</a><a href="X44全部配置_分噪声.csv">逐项原始值 CSV</a><a href="X44十组对照.html">首批十组</a><a href="X44网络与路线.pdf">网络与路线</a></nav>
+<div class="opts"><label>数据集 <select id="domain" onchange="update(true)"><option>DSB</option><option>DSA</option></select></label>
+<label>训练种子 <select id="seed" onchange="update(true)"></select></label>
+<button id="fx" onclick="pickMode('fixed')">固定验证 · 与进度页相同</button>
+<button id="rp" onclick="pickMode('rp')">同档重新加噪复核</button></div>
+<div class="nums" id="summary"></div>
+<p id="explain"></p><div id="state"></div></header>
+<section class="detail" id="detail"></section>
+<section><h2>四档逐项对照</h2>
+<p>第一行是原版准确率和错误率（%），其余行是相对原版的变化（百分点）。绿色表示改善，橙色表示退步。点击表头排序，点击型号查看原值。升、平、降根据未舍入的数值判定。</p>
+<div class="scroll" id="mat"></div><p class="subtle">右侧两列专看 20% 的健康误报和桥端漏检，均为越低越好。损失差取选用轮 8 个训练与验证交叉熵绝对差的最大值。各配置只用一个检查点，按 20% 联合验证损失最低轮选取。首轮与末轮均计入训练记录。</p></section>
+<section><h2>如何解读</h2><p>每档 12,800 趟用于定位，其中 11,200 趟真实损伤用于程度识别。完全正确要求健康判对，受损时位置和程度都判对。误报的分母为 1,600 趟健康，漏检的分母为两端折减 0.1 的 800 趟，只有判成健康才算漏检。两端判错到别的位置另计。</p>
+<p>每个有噪声档的复核包括原始固定噪声和四套重新抽取的噪声。模型对每趟独立推断，随后在同一噪声档内汇总指标。复核反映对噪声随机抽样的敏感性，不能替代换训练种子或独立测试。所有结果用于开发筛选，未用测试表现排序。</p></section>
+<script>
+const data=@@DATA@@
+const $=id=>document.getElementById(id),ns=[0,5,10,20],round=(x,k=2)=>(Math.abs(x)+1e-9).toFixed(k),pc=x=>round(100*x)+'%',sg=x=>Math.abs(x)<1e-10?'持平':(x>0?'+':'−')+round(100*x,Math.abs(x)<.00005?3:2)
+let mode='fixed',col=1,dir=-1,focus='X44N09'
+const good=(x,inv=false)=>Math.abs(x)<1e-10?'eq':(inv?x<0:x>0)?'pos':'neg'
+const labels=['配置','准确率提升数','0% 定位','0% 程度','5% 定位','5% 程度','10% 定位','10% 程度','20% 定位','20% 程度','20% 误报','20% 漏检','最大损失差']
+function pickMode(m){mode=m;update()}
+function sortBy(k){dir=k===col?-dir:(k===0||k>9?1:-1);col=k;update();$('mat').scrollTop=0}
+function choose(m){focus=m;update();$('detail').scrollIntoView({behavior:'smooth',block:'start'})}
+function matrix(d,s,view){
+ const all=data.filter(z=>z.d===d&&z.s===s),items=[...new Set(all.map(z=>z.m))].map(m=>all.filter(z=>z.m===m).sort((x,y)=>x.n-y.n))
+ const base=items.find(a=>a[0].m==='X44')
+ if(!base)return []
+ return items.map(a=>{
+  const m=a[0].m,b=a.flatMap((z,i)=>[z[view][0]-base[i][view][0],z[view][1]-base[i][view][1]])
+  const up=b.filter(x=>x>1e-10).length,down=b.filter(x=>x< -1e-10).length
+  return {m,a,base,up,down,min:Math.min(...b),v:[m,up,...b,a[3][view][3]-base[3][view][3],a[3][view][4]-base[3][view][4],a[0].gap]}
+ })
+}
+function update(reset=false){
+ let d=$('domain').value
+ const seeds=[...new Set(data.filter(z=>z.d===d).map(z=>z.s))].sort((a,b)=>(b===7421)-(a===7421)||a-b)
+ if(reset||!$('seed').value||!seeds.includes(+$('seed').value)){
+  const prev=+$('seed').value;$('seed').innerHTML=seeds.map(s=>'<option>'+s+'</option>').join('');$('seed').value=seeds.includes(prev)?prev:seeds[0]
+ }
+ let s=+$('seed').value,sets=matrix(d,s,mode),items=sets.filter(q=>q.m!=='X44')
+ $('fx').className=mode==='fixed'?'sel':'';$('rp').className=mode==='rp'?'sel':''
+ let all=items.filter(x=>x.up===8),steady=items.filter(x=>!x.down),lower=all.filter(x=>x.v[10]<0&&x.v[11]<0)
+ $('summary').innerHTML=[['已复核配置',items.length],['准确率八项全升',all.length],['八项均无下降（含持平）',steady.length],['八项全升且 20% 误报、漏检均降',lower.length]].map(x=>'<span>'+x[0]+'<strong>'+x[1]+'</strong></span>').join('')
+ $('explain').textContent=mode==='fixed'?'每个噪声档取与实时进度页一致的固定验证记录。不同噪声档或任务之间不做平均。':'0% 验证一次。5%、10%、20% 各重复加噪五次，分别计算每档的平均准确率。损失和拟合仍取固定验证曲线。'
+ $('state').textContent=all.length?'八项全升的配置为 '+all.map(q=>q.m).join('、')+'。':'当前没有八项准确率都严格提高的配置。'
+ items.sort((a,b)=>dir*(col? a.v[col]-b.v[col]:a.m.localeCompare(b.m))||a.down-b.down||b.min-a.min||a.m.localeCompare(b.m))
+ const base=sets.find(q=>q.m==='X44')
+ if(!base)return
+ const row=q=>'<tr class="'+(q===base?'base':focus===q.m?'sel':'')+'">'+q.v.map((v,k)=>{
+  if(!k)return '<td><button onclick="choose(this.textContent)">'+q.m+'</button></td>'
+  if(k===1)return '<td>'+(q===base?'基准':v+' / 8'+(q.down===0&&v<8?' · 其余持平':''))+'</td>'
+  if(k===12)return '<td>'+round(v,4)+'</td>'
+  if(q===base)return '<td>'+pc(k<10?q.a[Math.floor((k-2)/2)][mode][k%2]:q.a[3][mode][k-7])+'</td>'
+  return '<td class="'+good(v,k>=10)+'">'+sg(v)+'</td>'
+ }).join('')+'</tr>'
+ if(!sets.some(q=>q.m===focus))focus=items[0]?.m||'X44'
+ $('mat').innerHTML='<table><thead><tr>'+labels.map((l,k)=>'<th><button '+(k===col?'class="sel"':'')+' onclick="sortBy('+k+')">'+l+' '+(k===col?(dir>0?'↑':'↓'):'↕')+'</button></th>').join('')+'</tr></thead><tbody>'+row(base)+items.map(row).join('')+'</tbody></table>'
+ const q=sets.find(x=>x.m===focus),z=q.a[0]
+ const cols=['定位','程度','完全正确','健康误报','两端漏检','两端判对','两端错位','1/8 漏检','7/8 漏检']
+ $('detail').innerHTML='<h2>'+q.m+' · '+d+'　选用第 '+z.ep+' 轮　<a href="'+z.url+'">曲线与混淆矩阵 →</a></h2><p>'+z.note+'。'+(q.m==='X44'?'原版固定基准。':'定位与程度共 '+q.up+' 项提高，'+(8-q.up-q.down)+' 项持平，'+q.down+' 项降低。')+'</p><div class="scroll"><table><thead><tr><th>噪声</th>'+cols.map(x=>'<th>'+x+'</th>').join('')+'<th>定位与程度损失差</th></tr></thead><tbody>'+q.a.map((a,i)=>'<tr><td>'+a.n+'%</td>'+cols.map((l,k)=>{const x=a[mode][k],b=q.base[i][mode][k],diff=x-b;return '<td>'+pc(x)+(q===base?'':'<small class="'+good(diff,[3,4,6,7,8].includes(k))+'">'+sg(diff)+'</small>')+'</td>'}).join('')+'<td>'+round(a.detail[1]-a.detail[2],4)+' / '+round(a.detail[6]-a.detail[7],4)+'</td></tr>').join('')+'</tbody></table></div><small>上行为准确率或错误率，下行为相对原版变化（百分点）。右侧为固定验证与训练交叉熵绝对差。点下表中的型号切换。</small>'
+}
+$('domain').value='DSB';update(true)
+</script></html>

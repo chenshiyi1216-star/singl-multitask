@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>N09 · 五个训练种子</title>
+<style>body{font:15px/1.65 "Microsoft YaHei",Arial,sans-serif;color:#142f44;max-width:1500px;margin:auto;padding:1.7vw;background:#f1f5f7;font-variant-numeric:tabular-nums}
+header,section{background:white;border-radius:12px;padding:17px 2vw 19px;margin-bottom:14px}
+h1,h2,p{margin:3px 0 9px}h1{font-size:26px}h2{font-size:20px}
+small,p{color:#536d80}a{color:#086391}nav,.meta,#btns,.flex{display:flex;align-items:center;flex-wrap:wrap;gap:8px 19px}nav{margin-top:10px}.flex{justify-content:space-between}.meta{gap:18px 36px;margin:9px 0 15px}.meta small{display:block;font-size:14px}.meta strong{color:#09685e;font-size:26px;font-weight:650}button{font:inherit;color:#144559;border:1px solid #96b4c3;border-radius:7px;background:white;cursor:pointer;padding:4px 16px}button.chosen{background:#075d68;color:white;border-color:#075d68}#btns{gap:6px}
+.scroll{overflow:auto}table{border-spacing:0;width:100%;white-space:nowrap;text-align:right}td,th{border-bottom:1px solid #dbe6e9;padding:8px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;font-weight:bold}th,th:first-child{background:#eaf2f6;color:#29475c}
+tr.busy td{background:#ebf9f5}tr.mean td{font-weight:bold;border-bottom:0;background:#f3f7fa}
+td small{display:block}.win{color:#08705f}.loss{color:#a84215}.thin{color:#698293;font-size:14px}
+.bar{height:5px;border-radius:8px;background:#e5edf0;margin:5px 0 4px;min-width:80px}.bar i{display:block;height:5px;background:#118579;border-radius:7px}b{color:#047163}.note{margin:10px 0 0;font-size:14px}.sub{display:flex;align-items:center;flex-wrap:wrap;gap:5px 13px}.sub span{color:#647d90}
+@media(max-width:830px){body{font-size:14px}.meta{gap:11px 20px}.meta strong{font-size:22px}h1{font-size:22px}.sub{font-size:14px}}
+</style>
+<header><div class="flex"><h1>X44N09　五个训练种子</h1><a href="实测五折进度.html" style="display:inline-block;font-weight:bold;color:#075e68;background:#e0f3ed;border-radius:5px;padding:7px 14px;margin-right:14px">实测五折进度和逐折拟合 →</a><a href="N09实验进度.html" style="display:inline-block;font-weight:700;background:#04695e;color:#fff;padding:8px 17px;border-radius:5px;margin:8px 12px 10px 0;text-decoration:none">DM-MTCNN　拟合、轮数与消融对照 →</a><small id="stamp"></small></div>
+<div class="meta" id="counts"></div>
+<div class="flex"><div id="btns"></div><span class="sub"><b>固定验证集</b><span>学习率 0.002　·　批量 600　·　每轮 64 次更新　·　200 轮</span></span></div>
+<p class="note">训练中看最近一轮。训练结束后，四档共用 20% 联合验证损失最低的那一轮。绿色小字表示相对同种子原版 X44 改善，橙色表示退步，单位为百分点。尚无可比较的成对结果时不标差值。</p>
+<nav><a href="X44实时进度.html">全部 X44 训练</a><a href="X44全部配置对照.html">四档八项对照</a><a href="实时进度.html">全部训练记录</a><a href="X44逐项/X44N09_7421_对照.pdf">7421 对照图</a></nav></header>
+<div id="data"></div>
+<section><h2>如何看复验结果</h2>
+<p>按种子分别初始化网络，同时改变训练数据顺序和在线加噪抽样。训练、验证、测试的归属固定，验证噪声固定。每趟单独判断。各训练种子的预测不做投票或平均。</p>
+<p>表内的均值、样本标准差和最低准确率只计算已完成的 N09 训练，满 5 次才是整组结果。损失差是选用轮、当前噪声档下的训练与验证交叉熵绝对差。两端漏检只计 1/8 与 7/8 折减 0.1 却判为健康的记录。</p>
+<p>每域每档定位 12,800 趟，程度 11,200 趟，健康 1,600 趟，两端轻伤共 800 趟。训练种子和噪声实现分开复核，所有数据均来自训练和验证阶段。</p>
+</section>
+<script>
+const seeds=[7421,1901,9157,3217,6283],listN=[0,5,10,20],$=id=>document.getElementById(id),f=(v,k=2)=>(v+1e-9).toFixed(k)
+let n=3,x=null
+try{const t=Number(localStorage.getItem('n09level')??3);if([0,1,2,3].includes(t))n=t}catch{}
+function switchN(i){n=i;try{localStorage.setItem('n09level',i)}catch{}render()}
+function show44(o){x=o;render()}
+function numbers(z){
+ const t=z.v[n],den=[12800,11200,1600,800,800]
+ return [...t.slice(0,5).map((a,i)=>Math.round(a*den[i]/100)*100/den[i]),Math.abs(t[7]-t[9]),Math.abs(t[8]-t[10])]
+}
+const done=z=>z?.status==='完成'
+const avg=v=>v.reduce((a,b)=>a+b,0)/v.length
+const std=v=>Math.sqrt(v.reduce((a,b)=>a+(b-avg(v))**2,0)/(v.length-1))
+const key=z=>z.dom+z.seed
+function rcell(z,base){
+ if(!z.v)return Array(7).fill('<td>—</td>').join('')
+ const v=numbers(z),b=done(z)&&done(base)?numbers(base):null
+ return v.map((q,i)=>{
+  let extra=''
+  if(b&&i<5){
+   const gap=q-b[i],ok=[2,3].includes(i)?gap<0:gap>0
+   extra='<small class="'+(Math.abs(gap)<.000001?'':ok?'win':'loss')+'">'+(Math.abs(gap)<.000001?'持平':(gap>0?'+':'−')+f(Math.abs(gap)))+'</small>'
+  }
+  return '<td>'+f(q,i<5?2:4)+extra+'</td>'
+ }).join('')
+}
+function sect(domain,zs,bs){
+ let arr=seeds.map(s=>zs.find(z=>z.dom===domain&&z.seed===s)).filter(Boolean)
+ const completed=arr.filter(done),matched=completed.filter(z=>done(bs[key(z)]))
+ let hd='<section><div class="flex"><h2>'+domain+'　·　'+listN[n]+'% 噪声</h2><span>已完成 <b>'+completed.length+'/5</b>　同种子对照 <b>'+matched.length+'/5</b></span></div>'
+ let table='<div class="scroll"><table><thead><tr>'+['种子','N09 进度','选用轮','最低损失','定位 %','程度 %','健康误报 %','两端漏检 %','两端判对 %','定位损失差','程度损失差','同种子原版','图表'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'
+ let rows=arr.map(z=>{
+  const b=bs[key(z)],active=z.status==='训练中'
+  const link=done(z)?z.report:'X44实时进度.html#X44N09-'+domain+'-'+z.seed+'-'+listN[n]
+  return '<tr class="'+(active?'busy':'')+'"><td>'+z.seed+'</td><td>'+z.status+' '+z.epoch+'/200<div class="bar"><i style="width:'+z.epoch/2+'%"></i></div></td><td>'+(z.best??'—')+'</td><td>'+(z.v?f(z.loss,4):'—')+'</td>'+rcell(z,b)+'<td>'+(done(b)?'<a href="'+b.report+'">已完成</a>':b?.status==='训练中'?b.epoch+'/200':'等待')+'</td><td>'+(z.v?'<a href="'+link+'">'+(active?'实时曲线':'图表')+'</a>':'—')+'</td></tr>'
+ }).join('')
+ const extra=completed.length?[['已完成均值',avg],['样本标准差',std],['最低准确率',v=>Math.min(...v)]].map(([title,fn],i)=>'<tr class="mean"><td colspan="4">'+title+'　n = '+completed.length+'</td>'+Array.from({length:7},(_,j)=>'<td>'+((i===1&&completed.length<2)||(i===2&&j>=2)?'—':f(fn(completed.map(z=>numbers(z)[j])),j>=5?4:2))+'</td>').join('')+'<td colspan="2"></td></tr>').join(''):''
+ return hd+table+rows+extra+'</tbody></table></div></section>'
+}
+function render(){
+ const rows=x.rows.filter(a=>seeds.includes(a.seed)),z=rows.filter(a=>a.id==='X44N09'),bs=Object.fromEntries(rows.filter(a=>a.id==='X44').map(q=>[key(q),q]))
+ const act=z.filter(a=>a.status==='训练中')
+ $('stamp').textContent='本机记录 '+x.time.replace('T',' ')+'　·　每 5 秒检查'
+ $('counts').innerHTML=[['N09 已完成',z.filter(done).length+' / 10'],['两域均完成的种子',seeds.filter(s=>z.filter(y=>y.seed===s&&done(y)).length===2).length+' / 5'],['N09 已完成轮次',z.reduce((t,a)=>t+a.epoch,0)+' / 2,000'],['可配对原版',z.filter(a=>done(a)&&done(bs[key(a)])).length+' / 10']].map(([t,v])=>'<span><small>'+t+'</small><strong>'+v+'</strong></span>').join('')
+ $('btns').innerHTML=listN.map((t,i)=>'<button class="'+(n===i?'chosen':'')+'" onclick="switchN('+i+')">'+t+'%</button>').join('')
+ const v=['DSA','DSB'].map(d=>sect(d,z,bs)).join('')
+ if($('data')._prev!==v){const pos=Array.from($('data').querySelectorAll?.('.scroll')??[]).map(e=>e.scrollLeft);$('data').innerHTML=v;$('data')._prev=v;Array.from($('data').querySelectorAll?.('.scroll')??[]).forEach((e,i)=>e.scrollLeft=pos[i]||0)}
+}
+function load(){const s=document.createElement('script');s.src='progress44.js?t='+Date.now();s.onload=()=>s.remove();s.onerror=()=>{s.remove();$('stamp').textContent='等待进度文件，保留上次读数'};document.head.appendChild(s)}
+load();setInterval(load,5000)
+</script></html>
