@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>仿真对照网络加宽前后比较</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.65 "Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#173446;background:#f1f5f7;font-variant-numeric:tabular-nums;margin:0}main{max-width:1490px;margin:auto;padding:26px 3vw}header,section{background:white;padding:22px 27px;border-radius:11px;margin-bottom:14px}header{border-top:5px solid #0a686c}h1{font-size:27px;line-height:1.4}h1,h2,p{margin:0 0 9px}h2{font-size:19px}p,small{color:#496175}small{display:block}a{color:#05645e;text-underline-offset:4px}nav,.ctrl,.row{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}.space{justify-content:space-between}nav{margin-top:12px}select,button{font:inherit;padding:6px 10px;color:#173446;background:#fff;border:1px solid #cfdee5;border-radius:7px;cursor:pointer}button.on{background:#0c5961;color:white;border-color:transparent}#ns{display:flex;gap:5px}button:hover,select:hover{border-color:#035f70}
+table{border-collapse:collapse;text-align:right;width:100%;white-space:nowrap;font-size:14px}.sc{overflow:auto;margin:12px 0}th,td{padding:10px;border-bottom:1px solid #e2edf0}th{background:#eef4f6;font-weight:500;cursor:pointer}tr:hover td{background:#eff8f7}tr.pick td{background:#e9f6f4}td:first-child,th:first-child{text-align:left}td[onclick]{color:#006563;cursor:pointer;text-decoration:underline;text-underline-offset:4px}b,.good{color:#006c5b}.bad{color:#ae4617}progress{width:76px;accent-color:#027c77;vertical-align:middle}.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.plots img{display:block;width:100%;margin:7px 0 16px}.plots div{min-width:0}#cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:16px 0 4px}#cards>div{background:#eff5f7;border-radius:7px;padding:12px 15px;font-size:14px}#cards strong{display:block;font-size:21px;line-height:1.45}.bar{height:5px;border-radius:3px;margin:10px 0 6px;background:#cfdee4;display:flex;overflow:hidden}.bar i{height:100%;display:block}
+@media(max-width:930px){#cards{grid-template-columns:repeat(2,1fr)}.plots{grid-template-columns:1fr}header,section{padding:16px}h1{font-size:22px}}@media print{body{background:white}main{padding:0}section,header{padding:5px 0;break-inside:avoid}.sc{overflow:visible}td,th{font-size:8pt;padding:4px}nav{display:none}}
+</style>
+<main><header><div class="row space"><h1>增加参数量后，识别率提高了吗？</h1><b id="count"></b></div>
+<p>保留原版，在同一批测试记录上对比五个加宽版与 DM-MTCNN。基准为 640,014 个可训练参数。每个场景独立训练 200 轮，各 12,800 次更新，仅按 20% 噪声下定位和程度验证交叉熵的均值选轮。</p>
+<nav><!--live--><a href="DM-MTCNN联合报告.html">联合报告</a><a href="论文数据/加宽分档配对.csv">分档配对数据</a><a href="论文数据/加宽拟合对比.csv">拟合明细</a><!--extra--><small id="stamp"></small></nav>
+<div id="cards"></div><small>每个网络有 2 个场景 × 4 档噪声 × 2 项任务。图条按提高、持平、下降排列，仅统计已完成测试的组合。各项共享数据，不能当作 16 次独立重复。</small></header>
+<section><div class="row space"><h2>同档噪声下的测试结果</h2><div id="ns"></div></div>
+<div class="sc" id="main"></div><p>准确率用百分数表示。变化量按加宽版减原版计算，单位为百分点。点击网络查看四档明细，点击表头排序。所有差值按未四舍五入的比例计算。</p></section>
+<section><div class="row space"><h2>逐档变化与配对区间</h2><label>对照网络　<select id="pick"></select></label></div><div class="sc" id="detail"></div>
+<p>方括号内为加宽版减原版的 95% 配对区间。对测试集中 1,600 个车辆参数组按组大小分层，同步重抽 2,000 次。区间跨 0 时，当前数据难以判断变化方向。每个加宽版每个场景独立训练一次，区间只反映测试组的抽样波动，不包含重新训练的随机波动。多项比较均为描述性分析。</p></section>
+<section><div class="row space"><h2 id="ftitle">拟合检查</h2><div class="ctrl"><select id="dom"><option>DSA</option><option>DSB</option></select><select id="task"><option value="loc">定位</option><option value="level">程度</option></select></div></div>
+<div class="sc" id="fit"></div><p>损失差为验证交叉熵减训练交叉熵。结合验证损失、准确率和末轮变化判断过拟合。两端轻损漏检统计 1/8 和 7/8 位置、折减 0.1 的 800 趟中被判为健康的比例。健康误报以 1,600 趟健康记录为分母。</p>
+<div id="pictures" class="plots"></div><small>训练曲线从第 0 轮开始。点击图片放大查看。定位共 12,800 趟，程度仅统计真实受损的 11,200 趟。预测健康时不对外报告程度。</small></section>
+<section><h2>加宽的范围</h2><p>1D-CNN 与两种残差网络增加时序特征通道。单向 LSTM 的隐藏维度同步扩大，双向 LSTM 的每个方向取输出宽度的一半。TCN 对所有膨胀卷积块等宽调整。保持各自层数、卷积核、32 段表示、192 维共享全连接层和 96 维任务头不变。宽度按参数量选取，不根据测试分数调节。</p><p>原版与加宽版均用单趟加速度和同一通行时长信息。比较用于检验增大对照网络容量能否缩小差距。模块贡献另见联合报告的消融实验。</p></section></main>
+<script>
+const A=%%DATA%%,el=id=>document.getElementById(id),mids=Object.keys(A.parents),doms=['DSA','DSB'],noise=[0,5,10,20],sort={},fmt=(v,d=2)=>v==null?'—':Number(v).toFixed(d),pc=v=>v==null?'—':fmt(v*100),diff=(v,d=2)=>Math.abs(v)<1e-8?'0.00':(v>0?'+':'')+fmt(v,d),signed=v=>'<span class="'+(v>1e-8?'good':v< -1e-8?'bad':'')+'">'+diff(v)+'</span>';
+let n=20;
+function table(id,cols,rr){
+ let a=sort[id];if(a)rr.sort((x,y)=>{let l=x[a[0]],r=y[a[0]];return l==null?(r==null?0:1):r==null?-1:(typeof l==='number'&&typeof r==='number'?l-r:String(l).localeCompare(String(r),'zh'))*a[1]});
+ el(id).innerHTML='<table><thead><tr>'+cols.map((x,i)=>'<th>'+x+(a&&a[0]===i?(a[1]===1?' ↑':' ↓'):'')+'</th>').join('')+'</tr></thead><tbody>'+rr.map(x=>x.html).join('')+'</tbody></table>';
+ el(id).querySelectorAll('th').forEach((v,i)=>v.onclick=()=>{sort[id]=[i,a&&a[0]===i?-a[1]:1];paint()})
+}
+function render(arr,raw,html,w='',d=''){
+ raw.html='<tr class="'+(w&&w===el('pick').value?'pick':'')+'">'+html.map((x,j)=>'<td'+(j===0&&w?' onclick="choose(\''+w+'\',\''+d+'\')"':'')+'>'+x+'</td>').join('')+'</tr>';arr.push(raw)
+}
+function choose(w,d){el('pick').value=w;el('dom').value=d;paint();el('detail').scrollIntoView({block:'center',behavior:'smooth'})}
+function paint(){
+ let chosen=el('pick').value,dm=el('dom').value,task=el('task').value,done=0,aa=[],bb=[],cc=[],cards='';
+ el('ns').innerHTML=noise.map(u=>'<button class="'+(n===u?'on':'')+'" onclick="n='+u+';paint()">'+u+'%</button>').join('');
+ for(let w of mids){
+  let k=A.parents[w],name=A.names[k],pos=0,neg=0,tie=0;
+  for(let d of doms){
+   let x=A.data[k][d],z=A.data.DM[d],r=A.data[w][d],ok=!!r?.tested;
+   if(ok)done++;
+   let b=x.test[n],a=r?.test?.[n],g=z.test[n],s=ok?'完成':r?.epoch===200?'测试核验中':r?.epoch?r.epoch+'/200':'待训练';
+   let wide=A.par[w],dl=ok?100*(a.loc-b.loc):null,dh=ok?100*(a.level-b.level):null;
+   render(aa,[name,d,wide,r?.epoch,b.loc,a?.loc,dl,b.level,a?.level,dh,g.loc,g.level],[name,d,wide.toLocaleString('en-US'),s,pc(b.loc),pc(a?.loc),ok?signed(dl):'—',pc(b.level),pc(a?.level),ok?signed(dh):'—',pc(g.loc),pc(g.level)],w,d);
+   if(!ok)continue;
+   for(let h of noise){
+    let xx=x.test[h],yy=r.test[h],zz=z.test[h],cells=[d,h+'%'],nums=[d,h];
+    for(let t of ['loc','level']){
+     let v=100*(yy[t]-xx[t]),ci=A.ci[[w,d,h,t].join('-')];
+     if(v>1e-8)pos++;else if(v< -1e-8)neg++;else tie++;
+     cells.push(pc(xx[t])+' → '+pc(yy[t]),signed(v),ci?'['+diff(ci[0])+', '+diff(ci[1])+']':'核算中',diff((zz[t]-yy[t])*100));
+     nums.push(yy[t],v,ci?.[0],zz[t]-yy[t])
+    }
+    if(w===chosen)render(bb,nums,cells)
+   }
+  }
+  let tot=pos+tie+neg;
+  cards+='<div>'+name+'<strong>'+(tot?pos+' / '+tot+' 项提高':'等待测试')+'</strong><div class="bar">'+[pos,tie,neg].map((v,j)=>'<i style="background:'+['#06756a','#bed2d6','#be5b26'][j]+';width:'+(tot?100*v/tot:0)+'%"></i>').join('')+'</div><small>持平 '+tie+'　下降 '+neg+'　宽度 48 → '+A.width[w]+'</small></div>'
+ }
+ el('count').innerText='测试完成 '+done+' / 10 组';el('cards').innerHTML=cards;
+ table('main',['网络','场景','加宽参数量','进度','原定位','加宽定位','定位变化','原程度','加宽程度','程度变化','DM 定位','DM 程度'],aa);
+ table('detail',['场景','噪声','原定位 → 加宽','定位变化','95% 区间','DM 减加宽','原程度 → 加宽','程度变化','95% 区间','DM 减加宽'],bb);
+ if(!bb.length)el('detail').innerHTML='该网络尚未完成测试。';
+ let sk=n+task,images='';
+ el('ftitle').innerText=A.names[A.parents[chosen]]+'　'+dm+'　'+n+'% 噪声 · '+(task==='loc'?'定位':'程度');
+ for(let k of [A.parents[chosen],chosen,'DM']){
+  let r=A.data[k][dm];if(!r?.tested)continue;
+  let a=r.s[sk],q=r.test[n];
+  render(cc,[A.names[k],r.parameters,r.at,...a.slice(0,7),q.fp,q.miss],[A.names[k],r.parameters.toLocaleString('en-US'),r.at,fmt(a[0]),fmt(a[1]),fmt(a[2]),...a.slice(3,7).map(v=>fmt(v,4)),pc(q.fp),pc(q.miss)]);
+  let url=t=>A.final?'论文数据/图集/'+[k,dm,n,task,t==='fit'?'train':t].join('_')+'.svg':r.f+[t,task,n].join('_')+'.svg';
+  images+='<div><b>'+A.names[k]+'</b>'+['fit','test'].map(u=>'<a target="_blank" href="'+url(u)+'"><img alt="'+A.names[k]+(u==='fit'?'训练曲线':'测试混淆矩阵')+'" src="'+url(u)+'"></a>').join('')+'</div>'
+ }
+ table('fit',['模型','参数量','入选轮','训练 %','验证 %','差距 / 点','训练损失','验证损失','损失差','末轮变化','健康误报 %','轻损漏检 %'],cc);el('pictures').innerHTML=images
+}
+el('pick').innerHTML=mids.map(w=>'<option value="'+w+'">'+A.names[A.parents[w]]+'</option>').join('');el('pick').value='C6';['dom','task','pick'].forEach(id=>el(id).onchange=paint);
+function update(){
+ let tag=document.createElement('script');tag.src='capacity09_status.js?v='+Date.now();
+ tag.onload=()=>{tag.remove();for(let r of window.width09.rows){let k=r.m.split(' ')[0];if(!A.data[k][r.d]?.tested)A.data[k][r.d]=r}
+ el('stamp').innerText='更新于 '+window.width09.now.replace('T',' ');paint()};document.body.appendChild(tag)
+}
+paint();if(!A.final){update();setInterval(update,10000)}
+</script></html>
