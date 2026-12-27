@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>桥梁损伤识别 · 仿真与缩尺试验</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+:root{--ink:#123146;--teal:#006c66;--slate:#506c7d;--line:#d8e3eb;--paper:#fff;--soft:#eff6f7;--brown:#aa3f17}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:var(--ink);font:15px/1.64 'Microsoft YaHei UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}a,button{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}main{width:min(1460px,96vw);margin:auto}header{padding:31px 4vw 40px;background:linear-gradient(110deg,#082d43,#0a4c51);color:#fff}header .box{max-width:1390px;margin:auto}h1{font-size:clamp(24px,2.3vw,36px);margin:7px 0;letter-spacing:.04em}h2{font-size:21px;margin:6px 0 10px}h3{font-size:16px;margin:10px 0}p{margin:7px 0;color:var(--slate)}.kicker{color:#9ee0d3;letter-spacing:.14em;font-weight:bold;font-size:13px}header p{color:#daeaf0}header a{color:white}header nav{display:flex;flex-wrap:wrap;gap:11px 24px;margin-top:18px}section{padding:21px 27px;background:white;border-radius:12px;margin:16px 0}section:first-child{margin-top:-19px}b{color:var(--teal)}button,select{font:inherit;font-weight:600;background:#fff;cursor:pointer;border:1px solid #cddde3;padding:5px 14px;border-radius:7px}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:hover{box-shadow:0 0 0 2px #98cfc5}button.link{border:0;padding:0;font-weight:500;text-decoration:underline;text-underline-offset:3px;background:transparent}select{color:var(--ink)}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.panels{display:grid;grid-template-columns:1fr 1fr;gap:24px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap}td,th{border-bottom:1px solid var(--line);padding:8px 9px}td:first-child,th:first-child{text-align:left}th{font-weight:600;color:#25475e;background:var(--soft);cursor:pointer;user-select:none}th:hover{color:var(--teal);background:#dceeea}th:after{content:' ↕';font-size:11px;color:#728b99}th.up:after{content:' ↑'}th.down:after{content:' ↓'}tr.dm{background:#eaf8f5;color:#004f48;font-weight:700}tbody tr:hover{background:#eff6fb}.tip{border-left:3px solid var(--teal);padding:8px 14px;background:#f0f8f6;color:#204c51;margin:14px 0 2px}.mini{font-size:13px;color:#587084}.m{font-weight:600;color:var(--teal);margin-right:8px}.images{display:grid;grid-template-columns:1.1fr 1fr;align-items:start;margin-top:14px;gap:15px}.images img{display:block;width:100%;height:auto}figure{margin:0}figcaption{text-align:center;color:#446173}.linkbar{display:flex;flex-wrap:wrap;gap:10px 25px;padding:15px 0}.meta{color:#547285;letter-spacing:.03em}.sel{margin:12px 0 17px}.block{padding:16px 18px;background:#f6f9fa;border-radius:9px}.warn{color:var(--brown)}.tag{font-size:12px;color:var(--slate)}.viz{margin:auto;max-width:1100px}.viz img{max-width:100%;height:auto}.key{font-size:17px}.key strong{font-size:24px;letter-spacing:.012em}summary{cursor:pointer;color:var(--teal);padding:9px 0;font-weight:bold}.dash{color:var(--slate)}.mono{font-family:'Cambria',serif;font-weight:600;letter-spacing:.035em}footer{text-align:center;padding:12px 0 38px;color:var(--slate)}
+@media(max-width:920px){.panels,.images{grid-template-columns:1fr}section{padding:15px}body{font-size:14px}h2{font-size:19px}}@media print{section{break-inside:avoid}body{background:white}header{background:white;color:var(--ink)}header p,header a,.kicker{color:var(--ink)}.scroll{overflow:visible}td,th{font-size:9px;padding:4px}.images{grid-template-columns:1fr 1fr}button{border:0}nav{display:none!important}}
+</style></head><body><header><div class="box"><div class="kicker">DM-MTCNN　/　桥梁损伤识别</div><h1>仿真与缩尺试验联合报告</h1><p>每次判定使用一趟车辆加速度与该趟的有效记录时长。四个数据集独立训练，主干结构一致，输出按试验任务设置。</p><nav>%%LINKS%%</nav></div></header>
+<main><section><div class="row"><h2>仿真留出测试</h2><span class="mini">DSA 和 DSB 各 12,800 趟，程度头各 11,200 趟</span></div><div class="row sel" id="noise"></div>
+<div id="four"></div><p id="ntext" class="tip"></p><p class="mini">0% 仅为评估基线。训练时每趟按 1∶1∶2 的概率抽取 5%、10%、20% 噪声，不加权健康样本。切换噪声联动下方的对照、消融和拟合表。点击表头可排序，点击蓝绿色数值可看相应曲线和矩阵。</p>
+<details><summary>四档并排查阅</summary><div id="alltab"></div></details></section>
+<section><h2>缩尺试验的五折外层测试</h2><p>钢桥判断健康、小损伤和大损伤。钢板位置含健康及 D1 至 D6，程度按 M2、M3 统计。每条记录只作一次外层测试，实测不加人工噪声。</p><div id="cv"></div><p id="cvtxt" class="tip"></p><details><summary>钢桥与钢板逐折结果</summary><div id="folds"></div></details></section>
+<section><div class="row"><h2>网络对照</h2><b class="ns"></b></div><p>左侧是同一仿真测试划分，右侧是同一组实测外层测试。各列独立比较，不跨任务计算平均分。仿真对照更新次数一致，参数量有差异。实测使用相同早停规则。</p><div id="both"></div><p class="mini">加宽 CNN-LSTM 是仿真容量对照，卷积和单向 LSTM 输出维度为 82。残差 CNN-BiLSTM 为补充对照。破折号表示该模型尚未完成全部五折或该项不适用。</p>
+<details><summary>实测补充模型与拟合差</summary><p>U 系列沿用各自的历史训练设置，在同一五折上从头训练，不能将差异单独归因于结构。</p><div id="extra"></div></details></section>
+<section><div class="row"><h2>模块消融</h2><b class="ns"></b></div><p>仿真用验证集，实测取五折内部验证准确率均值。实测只做三项时长消融。下表可选择绝对准确率或完整模型相对各变体的提升。</p><div class="row sel" id="contrast"></div><div id="abl"></div><p id="atest" class="tip"></p></section>
+<section><div class="row"><h2>训练与验证的拟合差</h2><b class="ns"></b></div><div id="fits"></div><p>准确率差为训练减验证，单位为百分点。损失差为验证减训练。两者需要结合验证水平解读。钢板两个任务使用相同的入选轮。</p></section>
+<section id="charts"><h2>逐项核查训练过程和混淆矩阵</h2><div id="picker" class="row"></div><p id="details" class="tip"></p><div class="images" id="pics"></div><p class="mini">蓝绿线读左轴准确率，橙紫线读右轴交叉熵。实线为训练，虚线为验证。第 0 轮在第一次更新前评估，无平滑、无人工补点。点击图片可放大查看。混淆矩阵行是真实类别，列是预测类别，右侧为召回率，下方为精确率。</p></section>
+<section><h2>网络与参数核算</h2><p>主干依次使用一维卷积、分段平均池化、响应与时长调制、第二层一维卷积及双路径融合，另有并行卷积滤波支路。双路径模块是主干的一部分。各项按唯一可训练参数计数。</p><div id="counts"></div>
+<p class="tip">仿真全网　<span class="mono">64,145 ＋ 536,000 ＋ 19,304 ＋ 20,565 ＝ 640,014</span>。前两项合计 600,145。固定时长对照保持相同参数量。</p>
+<details><summary>示例与网络图</summary><div class="viz"><img src="论文数据/插图/仿真推理路线.svg" alt="仿真过桥推理路线"><img src="N09方法图/1.png" alt="仿真网络架构"></div></details></section>
+<section><h2>数据表下载</h2><p>CSV 除标明百分点外，准确率与召回率等比例按 0 至 1 保存。逐趟数据不可把四档噪声当成四批独立样本。</p><div class="linkbar">%%CSV%%</div></section></main>
+<footer>固定模型 · 分域训练 · 单趟判定 · 内部验证</footer><script>
+const A=%%DATA%%,e=s=>document.getElementById(s),F=v=>v==null?'—':(v*100).toFixed(2),V=v=>v==null?'—':v.toFixed(4),mname=m=>A.names[m],task={loc:'定位',level:'程度',cut:'钢桥状态',ploc:'钢板定位',plevel:'钢板程度'},ns=[0,5,10,20],ds=['DSA','DSB'],fs=['cut','ploc','plevel'],modes=['loc','level'];
+let n=10,delta=false,selection={m:'DM',d:'DSA',t:'loc',f:1,a:false};
+const key=(m,d,t)=>[m,d,n,t].join('-');
+function link(label,m,d,t,f=1,a=false){return '<button class="link" onclick="pick(\''+m+'\',\''+d+'\',\''+t+'\','+f+','+a+')">'+label+'</button>'}
+function table(id,h,data){
+ let rows=data.slice(),dir=1,idx=-1,el=e(id);
+ el.innerHTML='<div class="scroll"><table><thead><tr>'+h.map(v=>'<th tabindex="0">'+v+'</th>').join('')+'</tr></thead><tbody></tbody></table></div>';
+ const show=()=>{el.querySelector('tbody').innerHTML=rows.map(r=>'<tr class="'+(r[0]==='DM-MTCNN'?'dm':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')};
+ const sort=j=>{dir=idx===j?-dir:(j===0?1:-1);idx=j;const value=x=>String(x).replace(/<[^>]*>/g,'').replace(/,/g,'').trim();rows.sort((a,b)=>{let x=value(a[j]),y=value(b[j]);if(x==='—'||y==='—')return Number(x==='—')-Number(y==='—');let u=parseFloat(x),v=parseFloat(y);return dir*((isNaN(u)||isNaN(v))?x.localeCompare(y,'zh-CN'):u-v)});el.querySelectorAll('th').forEach((z,i)=>z.className=i===j?(dir===1?'up':'down'):'');show()};
+ el.querySelectorAll('th').forEach((z,j)=>{z.onclick=()=>sort(j);z.onkeydown=b=>{if(b.key==='Enter'||b.key===' '){b.preventDefault();sort(j)}}});show()
+}
+function choices(id,names,ch,run){e(id).innerHTML=names.map((a,i)=>'<button aria-pressed="'+(i===ch)+'">'+a+'</button>').join('');e(id).querySelectorAll('button').forEach((q,j)=>q.onclick=()=>run(j))}
+function opt(arr,pick,fn,map=(x=>x)){return '<select aria-label="'+fn+'" onchange="change(\''+fn+'\',this.value)">'+arr.map(q=>'<option value="'+q+'" '+(q===pick?'selected':'')+'>'+map(q)+'</option>').join('')+'</select>'}
+function pick(m,d,t,f,a){selection={m,d,t,f,a};showChart();e('charts').scrollIntoView({block:'start'})}
+function change(field,v){
+ let s=selection;if(field==='场景'){s.d=v;s.t=ds.includes(v)?'loc':v==='钢桥'?'cut':'ploc';s.m='DM';s.a=false;s.f=1}
+ if(field==='任务')s.t=v;
+ if(field==='模型'){s.m=v;s.a=A.abl.includes(v)}
+ if(field==='噪声'){n=Number(v);paint();return}
+ if(field==='外折')s.f=Number(v);
+ if(field==='口径'){s.a=v==='验证';s.m='DM'}
+ showChart()
+}
+
+function showChart(){
+ const s=selection,sim=ds.includes(s.d),ab=s.a,dom=s.d,t=s.t,m=s.m,fold=s.f;
+ const allowed=sim?(ab?['DM',...A.abl.filter(k=>A.sim[k])]:A.base):Object.keys(ab?A.ab:A.cv);
+ let html=opt([...ds,'钢桥','钢板'],dom,'场景')+opt(['测试','验证'],ab?'验证':'测试','口径',x=>x==='验证'?'消融 · 验证':'对照 · 测试')+opt(allowed,m,'模型',mname)+opt(sim?modes:dom==='钢桥'?['cut']:['ploc','plevel'],t,'任务',x=>task[x]);
+ html+=sim?opt(ns,n,'噪声',x=>x+'% 噪声'):opt([1,2,3,4,5],fold,'外折',x=>'折 '+x);
+ e('picker').innerHTML=html;
+ let im=[],v=[];
+ if(sim){
+   let q=A.fit[key(m,dom,t)],p=ab?'val':'test',w=A.sim[m][dom][p][n];
+   v=[q[0],q[1],q[2],q[3],q[4],w[t]];let u='论文数据/图集/'+[m,dom,n,t].join('_')+'_';im=[u+'train.svg',u+p+'.svg'];
+ }else{
+   let b=(ab?A.ab:A.cv)[m][t].folds[fold-1];
+   v=[b.selected,b.train_acc,b.val_acc,b.train_loss,b.val_loss,b.acc];
+   let p='论文数据/缩尺试验/图/'+m+'_'+t+'_';
+   im=ab?['论文数据/图集/'+m+'_train_'+t+'_'+fold+'.svg','论文数据/图集/'+m+'_val_'+t+'_'+fold+'.svg']:[p+'curve'+fold+'.svg',p+'cm'+fold+'.svg'];
+ }
+ e('details').innerHTML='<b>'+mname(m)+'</b>　入选第 '+v[0]+' 轮　训练 '+F(v[1])+'%　验证 '+F(v[2])+'%　损失 '+V(v[3])+' / '+V(v[4])+(ab?'':'　测试 '+F(v[5])+'%');
+ e('pics').innerHTML=im.map((p,i)=>'<figure><a href="'+p+'" target="_blank"><img alt="'+task[t]+(i?'混淆矩阵':'学习曲线')+'" src="'+p+'"></a><figcaption>'+(i?(ab?'验证集':'测试集')+'混淆矩阵':'准确率与交叉熵损失')+'</figcaption></figure>').join('')
+}
+function chartRow(m,ab){
+ const x=A.sim[m],cv=ab?A.ab:A.cv;
+ const val=(w,q)=>delta&&ab?(100*(q-w)>0?'+':'')+(100*(q-w)).toFixed(2):F(w);
+ return [mname(m),...ds.flatMap(d=>modes.map(t=>{let z=ab?'val':'test';if(!x)return '—';return link(val(x[d][z][n][t],A.sim.DM[d][z][n][t]),m,d,t,1,ab)})),...fs.map(t=>cv[m]?link(val(cv[m][t].acc,cv.DM[t].acc),m,t==='cut'?'钢桥':'钢板',t,1,ab):'—')]
+}
+function paint(){
+ choices('noise',ns.map(v=>v+'% 噪声'),ns.indexOf(n),j=>{n=ns[j];paint()});
+ document.querySelectorAll('.ns').forEach(v=>v.textContent='仿真 '+n+'% 噪声　·　实测原始信号');
+ const labels=['场景','噪声','定位 %','程度头 %','实际报对程度 %','整趟 %','健康误报 %','两端轻损漏检 %','1/8 漏检 %','7/8 漏检 %'];
+ const core=(d,j,interactive)=>{let r=A.sim.DM[d].test[j];return [d,j+'%',...modes.map(t=>interactive?link(F(r[t]),'DM',d,t):F(r[t])),...[r.grade_reported_right,r.all_right,r.fp,r.miss,r.first_miss,r.last_miss].map(F)]};
+ table('four',labels,ds.map(d=>core(d,n,true)));table('alltab',labels,ds.flatMap(d=>ns.map(j=>core(d,j,false))));
+ let z=A.sim.DM.DSB.test[n];let m=A.edges['DSB'+n];
+ e('ntext').innerHTML='<b>DSB　'+n+'% 噪声</b>　健康误报 '+Math.round(1600*z.fp)+' / 1,600 趟。两端 0.1 轻损伤中，1/8 处有 '+m[0][0]+' / 400 趟被判为健康，7/8 处有 '+m[1][0]+' / 400 趟。程度头只考查真实受损记录，计入漏检后实际报对程度的比例为 '+F(z.grade_reported_right)+'%。';
+ const q=A.cv.DM;
+ table('cv',['任务','测试正确','准确率 %','折间标准差 / 点','宏精确率 %','宏召回率 %','宏 F1 %','训练 %','验证 %','损失差'],fs.map(t=>{let r=q[t];return [task[t],r.right+' / '+r.n,F(r.acc),F(r.sd),F(r.precision),F(r.recall),F(r.f1),F(r.avg.train_acc),F(r.avg.val_acc),V(r.avg.gap)]}));
+ e('cvtxt').innerHTML='钢板受损记录中，六个位置的定位准确率为 <b>'+F(q.joint.sixloc)+'%</b>。计入漏检后，实际报对程度的比例为 '+F(q.joint.delivered)+'%。健康判对或位置和程度同时判对共 '+Math.round(q.joint.exact*1040)+' / 1,040 趟，整趟正确率为 <b>'+F(q.joint.exact)+'%</b>。';
+ table('folds',['任务','外折','选轮','停止轮','训练 %','验证 %','训练损失','验证损失','测试正确','测试 %'],fs.flatMap(t=>q[t].folds.map((b,i)=>[task[t],i+1,b.selected,b.stop,F(b.train_acc),F(b.val_acc),V(b.train_loss),V(b.val_loss),b.right+' / '+b.n,link(F(b.acc),'DM',t==='cut'?'钢桥':'钢板',t,i+1)])));
+ const heads=['网络','DSA 定位','DSA 程度','DSB 定位','DSB 程度','钢桥状态','钢板定位','钢板程度'];
+ table('both',heads.map((x,i)=>i?x+' %':x),A.base.map(s=>chartRow(s,false)));
+ table('extra',['模型','任务','测试 %','标准差 / 点','训练 %','验证 %','训练损失','验证损失','损失差'],Object.keys(A.cv).flatMap(m=>fs.map(t=>{let z=A.cv[m][t],v=z.avg;return [mname(m),task[t],link(F(z.acc),m,t==='cut'?'钢桥':'钢板',t),F(z.sd),F(v.train_acc),F(v.val_acc),V(v.train_loss),V(v.val_loss),V(v.gap)]})));
+ choices('contrast',['准确率（%）','完整模型减变体（百分点）'],delta?1:0,i=>{delta=i===1;paint()});
+ table('abl',heads,['DM',...A.abl.filter(k=>A.sim[k]||A.ab[k])].map(s=>chartRow(s,true)));
+ let g=A.sim.DM.DSB.val[n],k=A.sim.A4.DSB.val[n];
+ e('atest').innerHTML='<b>固定时长对照</b>　保留所有参数，将时长比固定为 0.5。当前噪声下，完整模型在 DSB 的定位和程度验证准确率相对该变体分别变化 '+F(g.loc-k.loc)+'、'+F(g.level-k.level)+' 个百分点。实测不随噪声按钮变化。';
+ let fitrows=ds.flatMap(d=>modes.map(t=>{let b=A.fit[key('DM',d,t)];return [d+' '+task[t],b[0],F(b[1]),F(b[2]),F(b[1]-b[2]),V(b[3]),V(b[4]),V(b[4]-b[3]),link('查看','DM',d,t)]}));
+ table('fits',['任务','入选轮','训练 %','验证 %','差 / 点','训练损失','验证损失','损失差','图表'],fitrows.concat(fs.map(t=>{let b=q[t].avg;return [task[t],'五折均值',F(b.train_acc),F(b.val_acc),F(b.agap),V(b.train_loss),V(b.val_loss),V(b.gap),link('逐折','DM',t==='cut'?'钢桥':'钢板',t)]})));
+ table('counts',['模型','主干其他部分','双路径模块','状态或位置头','程度头','全网合计'],[['DSA 与 DSB 各自','64,145','536,000','19,304','20,565','640,014'],['割梁钢桥','64,145','536,000','18,819','—','618,964'],['附加钢板','64,145','536,000','19,207','19,110','638,462']]);
+ showChart()
+}paint()</script></body></html>

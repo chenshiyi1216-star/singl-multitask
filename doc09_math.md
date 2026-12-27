@@ -10,13 +10,13 @@ $$Z'_{tc}=(1+\tanh a_c(g))Z_{tc}+b_c(g),\quad Z''_{tc}=(1+\gamma_c(m))Z'_{tc}+\b
 
 $$q=\mathrm{MLP}_{32,96,128}(m),\qquad V_{tc}=(1+a_c(q))(XW_v)_{tc}+b_c(q)$$
 
-$$A_g(q)=\mathrm{reshape}_{8\times32}(W_g q+b_g),\quad U_g=A_g(q)V_g,\quad g=1,\ldots,4$$
+$$A_s(q)=\mathrm{reshape}_{8\times32}(W_s q+b_s),\quad U_s=A_s(q)V_s,\quad s=1,\ldots,4$$
 
 $$z=\bigl(1+\tanh w(g)\bigr)\,\mathrm{SiLU}\!\left(\mathrm{BN}\!\left[D(\mathrm{vec}\,X)+C(\mathrm{vec}\,U)\right]\right)$$
 
 $$\pi_j=\frac{\exp(\ell_j)}{\sum_{s=1}^{7}\exp(\ell_s)},\quad p_k=\sum_{j=1}^{7}\pi_j p_{jk}$$
 
-$$\mathbf p_j=(1-q_1,\ q_1(1-q_2),\ q_1q_2(1-q_3),\ q_1q_2q_3)$$
+$$\mathbf p_j=(1-u_1,\ u_1(1-u_2),\ u_1u_2(1-u_3),\ u_1u_2u_3)$$
 
 $$\mathcal L=-\frac{1}{2|B|}\sum_{i\in B}\log P_i(y_i)-\frac{1}{2|B_d|}\sum_{i\in B_d}\log p_i(h_i)$$
 
