@@ -1,0 +1,24 @@
+{
+  "name": "V01-R5",
+  "task": "steel",
+  "seed": 7421,
+  "stage": "complete",
+  "epoch": 200,
+  "best": 58,
+  "best_loss": 0.2611733376979828,
+  "current": {
+    "epoch": 200,
+    "lr": 3.9e-05,
+    "val_acc_raw": 0.8958333730697632,
+    "val_loss_raw": 0.2792034447193146,
+    "train_loss": 0.02327718771994114,
+    "train_acc": 1.0,
+    "val_loss": 0.2792034447193146,
+    "val_acc": 0.8958333730697632,
+    "select_loss": 0.2792034447193146,
+    "select_acc": 0.8958333730697632,
+    "update_objective": 0.17364338040351868
+  },
+  "seconds": 30.1,
+  "time": "2026-12-27T02:03:50"
+}

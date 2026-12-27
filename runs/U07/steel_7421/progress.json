@@ -1,0 +1,24 @@
+{
+  "name": "U07",
+  "task": "steel",
+  "seed": 7421,
+  "stage": "complete",
+  "epoch": 200,
+  "best": 105,
+  "best_loss": 0.15323056280612946,
+  "current": {
+    "epoch": 200,
+    "lr": 4.4999999999999996e-05,
+    "val_acc_raw": 0.9375,
+    "val_loss_raw": 0.17883330583572388,
+    "train_loss": 0.02458183839917183,
+    "train_acc": 1.0,
+    "val_loss": 0.17883330583572388,
+    "val_acc": 0.9375,
+    "select_loss": 0.17883330583572388,
+    "select_acc": 0.9375,
+    "update_objective": 0.17801111936569214
+  },
+  "seconds": 16.2,
+  "time": "2026-12-27T01:02:35"
+}

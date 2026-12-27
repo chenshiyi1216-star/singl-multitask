@@ -1,0 +1,24 @@
+{
+  "name": "P03-R18",
+  "task": "steel",
+  "seed": 7421,
+  "stage": "complete",
+  "epoch": 200,
+  "best": 94,
+  "best_loss": 0.2942805290222168,
+  "current": {
+    "epoch": 200,
+    "lr": 3.5999999999999994e-05,
+    "val_acc_raw": 0.875,
+    "val_loss_raw": 0.3207310438156128,
+    "train_loss": 0.01204399298876524,
+    "train_acc": 1.0,
+    "val_loss": 0.3207310438156128,
+    "val_acc": 0.875,
+    "select_loss": 0.3207310438156128,
+    "select_acc": 0.875,
+    "update_objective": 0.11867707222700119
+  },
+  "seconds": 20.0,
+  "time": "2026-12-27T04:01:32"
+}

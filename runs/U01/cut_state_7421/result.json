@@ -1,0 +1,42 @@
+{
+  "task": "cut_state",
+  "name": "U01",
+  "seed": 7421,
+  "start": "2026-12-27T00:41:20",
+  "end": "2026-12-27T00:41:35",
+  "seconds": 15.65,
+  "init_hash": "ac896e86d3d76c3ec9de92926ee206cc871898b84495b6ec0ac42a580b8d3fd1",
+  "best_hash": "89096a7c90ec0c5736de2e730e5ccc44b01225458545cb85785890a93dd7b613",
+  "device": "NVIDIA GeForce RTX 3060",
+  "torch": "2.8.0+cu128",
+  "train_n": 144,
+  "val_n": 48,
+  "params": 96323,
+  "updates": 600,
+  "best": {
+    "epoch": 153,
+    "lr": 0.0002380845319516445,
+    "train_loss": 0.02511918544769287,
+    "train_acc": 1.0,
+    "val_loss": 0.1318928599357605,
+    "val_acc": 0.9583333730697632,
+    "select_loss": 0.1318928599357605,
+    "select_acc": 0.9583333730697632,
+    "val_loss_raw": 0.1318928599357605,
+    "val_acc_raw": 0.9583333730697632,
+    "update_objective": 0.19370388984680176
+  },
+  "last": {
+    "epoch": 200,
+    "lr": 4.4999999999999996e-05,
+    "train_loss": 0.02500910498201847,
+    "train_acc": 1.0,
+    "val_loss": 0.13727550208568573,
+    "val_acc": 0.9583333730697632,
+    "select_loss": 0.13727550208568573,
+    "select_acc": 0.9583333730697632,
+    "val_loss_raw": 0.13727550208568573,
+    "val_acc_raw": 0.9583333730697632,
+    "update_objective": 0.18967142701148987
+  }
+}
