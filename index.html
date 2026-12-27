@@ -1,0 +1,440 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta http-equiv="refresh" content="12"><title>单趟多任务 · 训练进度</title>
+<style>body{font:15px/1.75 'Microsoft YaHei',sans-serif;color:#17374b;background:#f3f7f9;max-width:1400px;padding:4vw;margin:auto}main{background:white;padding:2.6vw;border-radius:14px;overflow:auto}h1{font-size:29px}p,small{color:#557080}small{display:block}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:11px 9px;text-align:right;border-bottom:1px solid #dbe5eb;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{background:#edf5f8}progress{accent-color:#0f8379;display:block;height:8px;width:100%}a{color:#0067a0}</style><main><h1>单趟识别　训练进度</h1><a href="分档对比.html" target="_blank">20% 噪声比较与四档曲线</a>　　<a href="结构图/网络与技术路线.html" target="_blank">U01、U02、U04 结构与技术路线</a>　　 <a href="结构图/多任务网络结构与技术路线.pdf" target="_blank">下载 5 页 PDF</a><p><a href='择优筛选.html'>准确率、拟合与抗噪同时筛选</a>　·　<a href='目标与拟合.html'>查看四档 95% 目标和拟合差距</a>　·　最近记录 2026-12-27 09:51:51　·　每 12 秒刷新　·　仅验证集</p><p>多任务栏是定位 / 程度准确率（%），程度仅计实际损伤。实测只看原始信号。训练中的数字取最近记录，已完成的数字取最低验证损失轮。新仿真模型按 20% 噪声下的验证损失选轮。误报指健康判损，漏检指 1/8、7/8 的 0.1 损伤判为健康。</p><table><thead><tr><th>网络与任务</th><th>轮次</th><th>选用轮 / 损失</th><th>0% 或实测</th><th>5%</th><th>10%</th><th>20%</th><th>验证图</th></tr></thead><tbody><tr><td>X44H02 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:51:51</small></td>
+        <td>训练中　150 / 200<progress value="150" max="200"></progress></td>
+        <td>145<small>0.5451</small></td><td>91.02 / 93.12</td><td>89.54 / 91.39</td><td>85.21 / 87.05</td><td>76.24 / 76.59<small>误报 14.9%　漏检 66.9%</small></td><td></td></tr><tr><td>X44E20 · DSA 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:51:47</small></td>
+        <td>训练中　140 / 200<progress value="140" max="200"></progress></td>
+        <td>139<small>0.3872</small></td><td>94.99 / 97.63</td><td>94.33 / 96.71</td><td>92.07 / 94.21</td><td>84.29 / 86.30<small>误报 19.9%　漏检 47.1%</small></td><td></td></tr><tr><td>X44N10 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:51:37</small></td>
+        <td>训练中　20 / 200<progress value="20" max="200"></progress></td>
+        <td>20<small>0.9118</small></td><td>86.48 / 89.34</td><td>84.77 / 86.46</td><td>79.23 / 78.81</td><td>65.57 / 61.70<small>误报 62.2%　漏检 29.0%</small></td><td></td></tr><tr><td>X44N09 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:50:19</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.5152</small></td><td>96.24 / 97.96</td><td>94.52 / 96.39</td><td>89.71 / 91.84</td><td>79.25 / 81.56<small>误报 27.3%　漏检 46.8%</small></td><td><a href="runs/X44N09/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E07 · DSA 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:44:32</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>187<small>0.3628</small></td><td>95.85 / 98.16</td><td>95.47 / 97.39</td><td>93.51 / 95.42</td><td>85.88 / 88.47<small>误报 23.0%　漏检 40.4%</small></td><td><a href="runs/X44E07/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E04 · DSA 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:39:09</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.3529</small></td><td>96.24 / 98.04</td><td>95.76 / 97.35</td><td>93.95 / 95.50</td><td>86.18 / 88.04<small>误报 22.8%　漏检 38.1%</small></td><td><a href="runs/X44E04/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E15 · DSA 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:35:25</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>176<small>0.3811</small></td><td>96.21 / 97.85</td><td>95.77 / 97.17</td><td>93.56 / 95.17</td><td>85.62 / 87.90<small>误报 25.5%　漏检 38.5%</small></td><td><a href="runs/X44E15/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E07 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:33:10</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.5394</small></td><td>94.69 / 97.36</td><td>93.56 / 95.71</td><td>89.48 / 91.53</td><td>79.02 / 81.11<small>误报 25.2%　漏检 48.9%</small></td><td><a href="runs/X44E07/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E20 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:32:49</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.5207</small></td><td>95.98 / 97.73</td><td>94.44 / 96.14</td><td>89.67 / 91.71</td><td>79.34 / 81.22<small>误报 26.8%　漏检 47.0%</small></td><td><a href="runs/X44E20/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E17 · DSA 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:29:02</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.3485</small></td><td>96.48 / 98.33</td><td>96.09 / 97.55</td><td>94.15 / 95.52</td><td>86.17 / 88.39<small>误报 23.3%　漏检 39.6%</small></td><td><a href="runs/X44E17/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E05 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:22:37</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.5249</small></td><td>96.12 / 97.91</td><td>94.34 / 96.22</td><td>89.34 / 91.49</td><td>79.02 / 81.42<small>误报 27.1%　漏检 47.7%</small></td><td><a href="runs/X44E05/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E15 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:22:08</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.5506</small></td><td>95.11 / 97.43</td><td>93.64 / 95.70</td><td>89.28 / 91.37</td><td>78.87 / 80.86<small>误报 24.9%　漏检 47.2%</small></td><td><a href="runs/X44E15/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E10 · DSA 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:18:22</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.3437</small></td><td>96.39 / 98.29</td><td>95.91 / 97.62</td><td>94.09 / 95.41</td><td>86.41 / 88.44<small>误报 22.6%　漏检 39.3%</small></td><td><a href="runs/X44E10/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E17 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:12:07</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>199<small>0.5261</small></td><td>95.40 / 97.45</td><td>94.23 / 95.88</td><td>89.45 / 91.57</td><td>78.94 / 81.26<small>误报 26.6%　漏检 47.9%</small></td><td><a href="runs/X44E17/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E10 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:11:44</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.5168</small></td><td>95.43 / 97.64</td><td>94.27 / 96.22</td><td>89.84 / 91.89</td><td>79.27 / 81.38<small>误报 26.4%　漏检 46.6%</small></td><td><a href="runs/X44E10/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44N12 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:07:37</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>191<small>0.5211</small></td><td>94.74 / 97.25</td><td>93.59 / 95.77</td><td>89.40 / 91.77</td><td>79.12 / 81.49<small>误报 26.5%　漏检 48.2%</small></td><td><a href="runs/X44N12/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E13 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:01:36</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>199<small>0.5294</small></td><td>95.42 / 97.61</td><td>94.12 / 96.00</td><td>89.59 / 91.52</td><td>79.08 / 81.25<small>误报 25.4%　漏检 49.1%</small></td><td><a href="runs/X44E13/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E08 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　09:01:16</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.5291</small></td><td>95.02 / 97.35</td><td>93.84 / 95.90</td><td>89.57 / 91.58</td><td>79.02 / 81.08<small>误报 27.7%　漏检 46.5%</small></td><td><a href="runs/X44E08/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E02 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:52:38</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.5501</small></td><td>95.67 / 97.37</td><td>94.12 / 95.97</td><td>89.58 / 91.46</td><td>78.76 / 81.04<small>误报 25.9%　漏检 49.6%</small></td><td><a href="runs/X44E02/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44E04 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:52:26</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.5303</small></td><td>95.69 / 97.76</td><td>94.07 / 96.03</td><td>89.25 / 91.44</td><td>78.87 / 81.46<small>误报 25.4%　漏检 49.3%</small></td><td><a href="runs/X44E04/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>K03 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:46:07</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.5190</small></td><td>95.69 / 97.89</td><td>94.13 / 96.37</td><td>89.71 / 91.68</td><td>79.30 / 81.33<small>误报 24.6%　漏检 49.6%</small></td><td><a href="runs/K03/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Z32 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:44:39</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>139<small>0.5555</small></td><td>90.34 / 93.44</td><td>89.49 / 92.28</td><td>86.79 / 89.89</td><td>77.82 / 80.66<small>误报 25.1%　漏检 50.4%</small></td><td><a href="runs/Z32/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>J10 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:43:47</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>187<small>0.5365</small></td><td>95.11 / 97.23</td><td>93.68 / 95.78</td><td>89.12 / 91.45</td><td>78.93 / 81.03<small>误报 24.1%　漏检 49.4%</small></td><td><a href="runs/J10/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Z02 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:37:04</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>188<small>0.5828</small></td><td>94.68 / 96.79</td><td>93.17 / 95.05</td><td>88.20 / 90.95</td><td>77.97 / 80.87<small>误报 26.2%　漏检 46.0%</small></td><td><a href="runs/Z02/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44-R64 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　08:36:46</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>180<small>0.5052</small></td><td>83.65 / 95.83</td><td>—</td><td>—</td><td>—</td><td><a href="runs/X44-R64/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>J01 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:34:46</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>199<small>0.5050</small></td><td>93.86 / 96.62</td><td>92.83 / 95.38</td><td>89.64 / 92.09</td><td>79.73 / 81.83<small>误报 23.1%　漏检 50.0%</small></td><td><a href="runs/J01/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44-R64 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　08:34:22</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>82<small>0.4106</small></td><td>83.33</td><td>—</td><td>—</td><td>—</td><td><a href="runs/X44-R64/steel_7421/validation.html">查看图表</a></td></tr><tr><td>X44-R58 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　08:33:44</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>98<small>0.3740</small></td><td>79.81 / 93.23</td><td>—</td><td>—</td><td>—</td><td><a href="runs/X44-R58/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44-R58 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　08:31:29</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>195<small>0.3973</small></td><td>83.33</td><td>—</td><td>—</td><td>—</td><td><a href="runs/X44-R58/steel_7421/validation.html">查看图表</a></td></tr><tr><td>X44-R56 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　08:30:58</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>144<small>0.3702</small></td><td>80.77 / 93.23</td><td>—</td><td>—</td><td>—</td><td><a href="runs/X44-R56/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Z31 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:29:39</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>169<small>0.5500</small></td><td>91.37 / 94.79</td><td>90.64 / 93.77</td><td>87.79 / 90.83</td><td>78.73 / 81.11<small>误报 24.4%　漏检 49.4%</small></td><td><a href="runs/Z31/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44-R56 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　08:28:47</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>182<small>0.3922</small></td><td>85.42</td><td>—</td><td>—</td><td>—</td><td><a href="runs/X44-R56/steel_7421/validation.html">查看图表</a></td></tr><tr><td>Y11 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:27:40</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.6704</small></td><td>96.45 / 98.02</td><td>93.73 / 94.94</td><td>86.16 / 88.26</td><td>74.08 / 74.68<small>误报 32.9%　漏检 44.6%</small></td><td><a href="runs/Y11/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44 · DSA 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:25:22</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>193<small>0.3427</small></td><td>96.45 / 98.25</td><td>96.03 / 97.62</td><td>94.18 / 95.54</td><td>86.55 / 88.66<small>误报 21.9%　漏检 39.8%</small></td><td><a href="runs/X44/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Z01 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:21:27</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>188<small>0.5703</small></td><td>95.23 / 97.27</td><td>93.60 / 95.57</td><td>88.77 / 91.14</td><td>77.99 / 80.15<small>误报 26.8%　漏检 47.9%</small></td><td><a href="runs/Z01/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Y02 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:18:32</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.6637</small></td><td>96.52 / 97.85</td><td>93.89 / 95.18</td><td>86.80 / 88.81</td><td>74.39 / 75.38<small>误报 34.3%　漏检 45.6%</small></td><td><a href="runs/Y02/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Y00 · DSA 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:13:55</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>190<small>0.4088</small></td><td>96.48 / 98.27</td><td>95.68 / 97.40</td><td>93.05 / 94.63</td><td>84.28 / 86.40<small>误报 27.9%　漏检 37.5%</small></td><td><a href="runs/Y00/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X44 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:13:09</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.5219</small></td><td>95.60 / 97.56</td><td>94.34 / 95.98</td><td>89.71 / 91.62</td><td>79.08 / 81.44<small>误报 27.1%　漏检 46.4%</small></td><td><a href="runs/X44/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Y01 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:10:56</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.6152</small></td><td>96.23 / 97.66</td><td>93.98 / 95.59</td><td>87.72 / 89.89</td><td>76.37 / 77.65<small>误报 30.1%　漏检 47.6%</small></td><td><a href="runs/Y01/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Q14 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:09:16</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.5855</small></td><td>95.37 / 97.05</td><td>93.67 / 95.63</td><td>88.32 / 90.95</td><td>77.34 / 79.17<small>误报 29.8%　漏检 48.2%</small></td><td><a href="runs/Q14/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Y00 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:01:29</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>198<small>0.5695</small></td><td>95.62 / 97.42</td><td>93.71 / 95.54</td><td>88.61 / 90.90</td><td>77.66 / 79.78<small>误报 27.9%　漏检 48.6%</small></td><td><a href="runs/Y00/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>X43 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　08:01:28</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>198<small>0.5557</small></td><td>94.34 / 96.86</td><td>93.28 / 95.30</td><td>88.90 / 91.15</td><td>77.67 / 80.04<small>误报 26.8%　漏检 51.2%</small></td><td><a href="runs/X43/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Q14 · DSA 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:59:55</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.4297</small></td><td>96.34 / 98.16</td><td>95.64 / 97.22</td><td>92.86 / 94.44</td><td>83.88 / 86.02<small>误报 27.0%　漏检 37.6%</small></td><td><a href="runs/Q14/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>R00 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:52:56</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>156<small>0.5466</small></td><td>91.87 / 94.81</td><td>90.56 / 93.90</td><td>87.70 / 90.72</td><td>78.49 / 80.81<small>误报 23.3%　漏检 53.3%</small></td><td><a href="runs/R00/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P13 · DSA 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:51:38</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>176<small>0.4304</small></td><td>96.63 / 98.29</td><td>96.05 / 97.13</td><td>93.01 / 94.14</td><td>84.08 / 85.13<small>误报 29.2%　漏检 35.9%</small></td><td><a href="runs/P13/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>S01 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:51:27</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.5825</small></td><td>92.00 / 95.27</td><td>91.16 / 94.32</td><td>87.91 / 90.90</td><td>78.15 / 80.55<small>误报 27.6%　漏检 47.2%</small></td><td><a href="runs/S01/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Q15 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:44:15</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>155<small>0.5722</small></td><td>93.32 / 96.08</td><td>91.91 / 94.56</td><td>88.02 / 90.57</td><td>77.52 / 79.91<small>误报 28.9%　漏检 46.4%</small></td><td><a href="runs/Q15/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>R05 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:44:07</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.5271</small></td><td>93.25 / 95.42</td><td>92.31 / 94.43</td><td>88.80 / 91.07</td><td>79.23 / 81.33<small>误报 24.0%　漏检 47.9%</small></td><td><a href="runs/R05/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Q20-R64 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:42:57</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>170<small>0.3165</small></td><td>84.62 / 92.19</td><td>—</td><td>—</td><td>—</td><td><a href="runs/Q20-R64/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Q20-R64 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:41:07</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>159<small>0.3549</small></td><td>81.25</td><td>—</td><td>—</td><td>—</td><td><a href="runs/Q20-R64/steel_7421/validation.html">查看图表</a></td></tr><tr><td>Q20-R58 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:40:41</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>178<small>0.2840</small></td><td>86.54 / 93.23</td><td>—</td><td>—</td><td>—</td><td><a href="runs/Q20-R58/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Q20-R58 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:39:00</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>164<small>0.2720</small></td><td>87.50</td><td>—</td><td>—</td><td>—</td><td><a href="runs/Q20-R58/steel_7421/validation.html">查看图表</a></td></tr><tr><td>Q20-R56 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:38:34</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>178<small>0.2705</small></td><td>86.54 / 94.79</td><td>—</td><td>—</td><td>—</td><td><a href="runs/Q20-R56/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Q20-R56 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:36:53</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>129<small>0.2926</small></td><td>87.50</td><td>—</td><td>—</td><td>—</td><td><a href="runs/Q20-R56/steel_7421/validation.html">查看图表</a></td></tr><tr><td>Q20 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:36:40</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>195<small>0.5638</small></td><td>92.58 / 95.12</td><td>91.62 / 93.97</td><td>88.09 / 90.55</td><td>78.13 / 80.63<small>误报 24.7%　漏检 53.5%</small></td><td><a href="runs/Q20/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>R02 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:36:39</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.5305</small></td><td>93.44 / 95.65</td><td>92.27 / 94.36</td><td>88.83 / 91.13</td><td>78.96 / 81.22<small>误报 26.4%　漏检 47.2%</small></td><td><a href="runs/R02/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Q20-R52 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:36:28</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>179<small>0.2955</small></td><td>86.06 / 93.75</td><td>—</td><td>—</td><td>—</td><td><a href="runs/Q20-R52/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Q20-R52 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:34:57</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>114<small>0.3799</small></td><td>87.50</td><td>—</td><td>—</td><td>—</td><td><a href="runs/Q20-R52/steel_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R68 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:34:34</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>180<small>0.2909</small></td><td>84.13 / 95.83</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R68/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R68 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:33:00</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>131<small>0.1666</small></td><td>95.83</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R68/steel_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R64 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:32:37</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>137<small>0.3367</small></td><td>84.62 / 95.31</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R64/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R64 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:30:35</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>60<small>0.3022</small></td><td>85.42</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R64/steel_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R61 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:30:06</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>146<small>0.2972</small></td><td>83.65 / 93.75</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R61/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Q05 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:29:13</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.5617</small></td><td>92.68 / 95.52</td><td>91.47 / 94.21</td><td>88.25 / 91.14</td><td>78.37 / 81.13<small>误报 26.5%　漏检 47.7%</small></td><td><a href="runs/Q05/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>T21 · DSB 多任务<small>2 卷积 · 核 16 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:29:09</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>175<small>0.5970</small></td><td>93.12 / 94.09</td><td>91.88 / 92.97</td><td>87.98 / 89.36</td><td>77.59 / 79.06<small>误报 29.8%　漏检 47.4%</small></td><td><a href="runs/T21/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R61 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:26:54</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>137<small>0.2893</small></td><td>87.50</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R61/steel_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R58 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:26:09</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>165<small>0.2963</small></td><td>86.54 / 93.75</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R58/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R58 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:24:24</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>50<small>0.2948</small></td><td>85.42</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R58/steel_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R56 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:24:00</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>183<small>0.3075</small></td><td>86.54 / 94.27</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R56/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>D36 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:23:14</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.5641</small></td><td>92.76 / 95.11</td><td>91.84 / 94.07</td><td>88.37 / 90.72</td><td>78.64 / 80.48<small>误报 25.4%　漏检 49.9%</small></td><td><a href="runs/D36/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R56 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:22:09</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>51<small>0.2354</small></td><td>89.58</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R56/steel_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R54 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:21:44</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>156<small>0.3369</small></td><td>82.69 / 94.79</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R54/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>Q10 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:21:22</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>125<small>0.5926</small></td><td>90.80 / 94.18</td><td>89.91 / 93.18</td><td>86.67 / 90.00</td><td>77.21 / 79.80<small>误报 27.8%　漏检 49.5%</small></td><td><a href="runs/Q10/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R54 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:20:05</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>78<small>0.3946</small></td><td>83.33</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R54/steel_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R52 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:19:41</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>183<small>0.3310</small></td><td>84.13 / 94.27</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R52/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O12-R52 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:17:57</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>34<small>0.3440</small></td><td>87.50</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12-R52/steel_7421/validation.html">查看图表</a></td></tr><tr><td>D28 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:17:10</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.5478</small></td><td>93.33 / 94.48</td><td>92.33 / 93.68</td><td>88.86 / 90.29</td><td>79.19 / 80.22<small>误报 25.6%　漏检 46.5%</small></td><td><a href="runs/D28/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O12 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:14:34</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>133<small>0.4409</small></td><td>80.29 / 93.23</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>D21 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:13:22</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>192<small>0.5523</small></td><td>92.69 / 94.47</td><td>91.62 / 93.83</td><td>88.38 / 90.55</td><td>78.84 / 80.53<small>误报 24.3%　漏检 50.5%</small></td><td><a href="runs/D21/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O12 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　07:13:16</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>57<small>0.3195</small></td><td>87.50</td><td>—</td><td>—</td><td>—</td><td><a href="runs/O12/steel_7421/validation.html">查看图表</a></td></tr><tr><td>O12 · DSA 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　07:12:58</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>188<small>0.3464</small></td><td>95.26 / 97.28</td><td>94.84 / 96.80</td><td>93.37 / 94.85</td><td>86.73 / 88.75<small>误报 22.4%　漏检 40.3%</small></td><td><a href="runs/O12/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O12 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:35:22</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>199<small>0.5437</small></td><td>92.30 / 95.27</td><td>91.37 / 94.19</td><td>88.15 / 90.78</td><td>78.94 / 80.81<small>误报 24.9%　漏检 49.8%</small></td><td><a href="runs/O12/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O06 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:32:52</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>198<small>0.5845</small></td><td>91.73 / 90.33</td><td>90.85 / 89.71</td><td>87.31 / 87.21</td><td>77.95 / 78.17<small>误报 25.1%　漏检 51.9%</small></td><td><a href="runs/O06/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O05 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:30:55</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>170<small>0.5945</small></td><td>91.74 / 93.09</td><td>90.78 / 91.96</td><td>87.37 / 88.59</td><td>77.78 / 78.16<small>误报 25.7%　漏检 48.1%</small></td><td><a href="runs/O05/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O03 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:28:58</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.5730</small></td><td>91.91 / 94.10</td><td>90.83 / 93.26</td><td>87.37 / 89.62</td><td>77.63 / 79.51<small>误报 28.7%　漏检 48.1%</small></td><td><a href="runs/O03/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O02 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:26:59</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.5665</small></td><td>91.38 / 94.24</td><td>90.79 / 93.32</td><td>87.37 / 89.87</td><td>77.79 / 79.90<small>误报 26.4%　漏检 48.0%</small></td><td><a href="runs/O02/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>O01 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:24:49</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>199<small>0.5723</small></td><td>91.77 / 94.06</td><td>90.55 / 93.13</td><td>87.44 / 89.94</td><td>77.64 / 79.66<small>误报 26.9%　漏检 48.1%</small></td><td><a href="runs/O01/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>C19 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:22:49</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>188<small>0.6656</small></td><td>94.76 / 96.40</td><td>93.01 / 94.27</td><td>87.49 / 88.93</td><td>75.67 / 76.21<small>误报 33.2%　漏检 46.1%</small></td><td><a href="runs/C19/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>C08 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:20:53</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>139<small>0.6092</small></td><td>91.98 / 93.80</td><td>90.91 / 92.90</td><td>87.59 / 89.73</td><td>77.56 / 79.95<small>误报 29.6%　漏检 46.1%</small></td><td><a href="runs/C08/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P29 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:19:34</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>181<small>0.5782</small></td><td>92.72 / 93.96</td><td>91.62 / 93.03</td><td>88.09 / 89.49</td><td>77.82 / 79.12<small>误报 26.0%　漏检 49.8%</small></td><td><a href="runs/P29/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>C04 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:16:57</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>153<small>0.6222</small></td><td>91.25 / 93.65</td><td>89.99 / 92.19</td><td>86.62 / 89.03</td><td>77.16 / 78.81<small>误报 26.6%　漏检 50.2%</small></td><td><a href="runs/C04/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P09 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:15:00</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>146<small>0.5796</small></td><td>91.70 / 94.21</td><td>90.61 / 93.10</td><td>87.21 / 89.63</td><td>77.70 / 79.54<small>误报 25.2%　漏检 49.9%</small></td><td><a href="runs/P09/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>C00 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:13:03</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>188<small>0.5905</small></td><td>92.44 / 93.53</td><td>91.37 / 92.61</td><td>87.68 / 89.30</td><td>77.77 / 79.04<small>误报 28.8%　漏检 47.0%</small></td><td><a href="runs/C00/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R24 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:12:27</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>59<small>0.6549</small></td><td>62.02 / 90.62</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R24/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R24 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:11:14</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>186<small>0.4490</small></td><td>87.50</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R24/steel_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R23 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:10:56</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>160<small>0.6283</small></td><td>64.42 / 92.71</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R23/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P13 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:10:28</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.6108</small></td><td>95.44 / 96.90</td><td>93.59 / 94.86</td><td>88.09 / 89.54</td><td>77.20 / 77.88<small>误报 28.5%　漏检 48.4%</small></td><td><a href="runs/P13/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R23 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:09:42</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>118<small>0.3118</small></td><td>89.58</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R23/steel_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R22 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:09:23</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>179<small>0.3903</small></td><td>75.96 / 95.31</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R22/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>C03 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:08:38</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>172<small>0.6063</small></td><td>91.91 / 93.95</td><td>90.59 / 93.03</td><td>87.38 / 89.42</td><td>77.88 / 79.09<small>误报 24.8%　漏检 50.1%</small></td><td><a href="runs/C03/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R22 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:08:07</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>104<small>0.2537</small></td><td>91.67</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R22/steel_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R21 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:07:48</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>143<small>0.3656</small></td><td>80.77 / 95.31</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R21/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R21 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:06:27</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>38<small>0.3909</small></td><td>87.50</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R21/steel_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R20 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:06:06</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>22<small>0.7578</small></td><td>54.81 / 89.58</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R20/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P07 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:05:16</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>176<small>0.6462</small></td><td>95.30 / 95.90</td><td>93.33 / 94.05</td><td>87.65 / 88.74</td><td>75.65 / 76.10<small>误报 34.1%　漏检 45.6%</small></td><td><a href="runs/P07/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R20 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:04:52</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>99<small>0.5131</small></td><td>87.50</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R20/steel_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R19 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:04:32</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>19<small>0.7780</small></td><td>50.48 / 88.02</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R19/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>B01 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:03:24</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>135<small>0.6048</small></td><td>91.09 / 93.14</td><td>90.00 / 92.28</td><td>86.81 / 89.01</td><td>77.28 / 78.74<small>误报 30.3%　漏检 48.4%</small></td><td><a href="runs/B01/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R19 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:03:14</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>183<small>0.3113</small></td><td>91.67</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R19/steel_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R18 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:02:54</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>125<small>0.4617</small></td><td>75.48 / 94.27</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R18/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R18 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:01:32</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>94<small>0.2943</small></td><td>89.58</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R18/steel_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R17 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　04:01:12</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>160<small>0.4629</small></td><td>76.44 / 94.27</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R17/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P06 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　04:00:57</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>188<small>0.7122</small></td><td>94.13 / 95.07</td><td>91.62 / 92.93</td><td>85.51 / 86.81</td><td>73.79 / 72.54<small>误报 38.7%　漏检 44.4%</small></td><td><a href="runs/P06/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P03-R17 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　03:59:40</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>56<small>0.4367</small></td><td>85.42</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03-R17/steel_7421/validation.html">查看图表</a></td></tr><tr><td>P03 · DSA 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:59:10</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>195<small>0.4005</small></td><td>94.92 / 96.65</td><td>94.43 / 95.86</td><td>92.76 / 93.88</td><td>85.21 / 86.42<small>误报 25.2%　漏检 38.6%</small></td><td><a href="runs/P03/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>B00 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:58:40</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.5764</small></td><td>92.24 / 93.11</td><td>91.04 / 92.19</td><td>87.80 / 88.92</td><td>77.98 / 79.21<small>误报 25.3%　漏检 50.4%</small></td><td><a href="runs/B00/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P05 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:55:59</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.6375</small></td><td>89.98 / 91.63</td><td>89.12 / 90.30</td><td>85.78 / 86.81</td><td>75.83 / 76.38<small>误报 32.1%　漏检 49.8%</small></td><td><a href="runs/P05/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P03 · 钢板多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　03:53:54</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>125<small>0.4988</small></td><td>74.52 / 93.75</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>W07 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制 · 时变调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:53:23</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>103<small>0.7162</small></td><td>88.54 / 89.63</td><td>87.12 / 88.19</td><td>83.51 / 84.48</td><td>73.59 / 72.79<small>误报 38.8%　漏检 44.6%</small></td><td><a href="runs/W07/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P03 · 钢桥三状态<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　·　种子 7421　03:52:21</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>26<small>0.3978</small></td><td>83.33</td><td>—</td><td>—</td><td>—</td><td><a href="runs/P03/steel_7421/validation.html">查看图表</a></td></tr><tr><td>P02 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:51:12</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.6336</small></td><td>90.41 / 92.06</td><td>89.16 / 90.79</td><td>85.89 / 87.79</td><td>76.14 / 77.47<small>误报 30.1%　漏检 50.7%</small></td><td><a href="runs/P02/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>P03 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:47:15</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.5796</small></td><td>92.23 / 93.34</td><td>91.09 / 92.51</td><td>87.66 / 89.11</td><td>77.96 / 79.15<small>误报 26.5%　漏检 49.3%</small></td><td><a href="runs/P03/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>W08 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制 · 动态卷积</small><small>联合归一化　20% 选轮　·　种子 7421　03:46:14</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>129<small>0.6950</small></td><td>89.61 / 91.15</td><td>88.40 / 89.54</td><td>84.33 / 85.58</td><td>74.23 / 74.12<small>误报 36.3%　漏检 47.1%</small></td><td><a href="runs/W08/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>G03 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:43:02</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>88<small>0.6797</small></td><td>90.16 / 92.66</td><td>88.80 / 91.24</td><td>84.95 / 86.77</td><td>74.46 / 74.78<small>误报 35.1%　漏检 46.1%</small></td><td><a href="runs/G03/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>W06 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制 · 时变调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:38:49</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>97<small>0.7245</small></td><td>88.77 / 89.80</td><td>87.37 / 88.19</td><td>83.45 / 84.68</td><td>73.16 / 72.86<small>误报 39.9%　漏检 44.6%</small></td><td><a href="runs/W06/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>G01 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:37:04</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>100<small>0.6730</small></td><td>88.70 / 91.22</td><td>87.45 / 89.51</td><td>84.22 / 85.62</td><td>74.48 / 74.34<small>误报 34.4%　漏检 46.9%</small></td><td><a href="runs/G01/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>G00 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:33:03</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.6727</small></td><td>89.66 / 91.44</td><td>88.38 / 90.22</td><td>84.93 / 86.83</td><td>75.02 / 75.83<small>误报 33.5%　漏检 48.8%</small></td><td><a href="runs/G00/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>H04 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制 · 分层定位</small><small>联合归一化　20% 选轮　·　种子 7421　03:32:30</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>108<small>0.7222</small></td><td>87.75 / 89.45</td><td>86.91 / 87.87</td><td>83.33 / 84.27</td><td>72.83 / 72.71<small>误报 40.1%　漏检 45.5%</small></td><td><a href="runs/H04/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>W05 · DSB 多任务<small>2 卷积 · 核 64 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:29:07</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>110<small>0.7500</small></td><td>91.21 / 92.83</td><td>89.47 / 90.97</td><td>84.30 / 85.95</td><td>73.06 / 73.04<small>误报 40.6%　漏检 45.1%</small></td><td><a href="runs/W05/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>H03 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制 · 分层定位 · 条件程度</small><small>联合归一化　20% 选轮　·　种子 7421　03:27:20</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>141<small>0.6935</small></td><td>88.23 / 91.73</td><td>87.13 / 90.35</td><td>83.53 / 86.54</td><td>73.98 / 74.87<small>误报 39.1%　漏检 44.5%</small></td><td><a href="runs/H03/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>W04 · DSB 多任务<small>2 卷积 · 核 32 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:22:11</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>113<small>0.7221</small></td><td>87.76 / 89.03</td><td>86.89 / 87.82</td><td>83.35 / 84.19</td><td>73.45 / 72.34<small>误报 37.9%　漏检 45.9%</small></td><td><a href="runs/W04/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>H02 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制 · 条件程度</small><small>联合归一化　20% 选轮　·　种子 7421　03:21:48</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>128<small>0.7043</small></td><td>88.46 / 91.92</td><td>87.21 / 90.47</td><td>83.81 / 86.54</td><td>73.81 / 74.53<small>误报 37.0%　漏检 47.0%</small></td><td><a href="runs/H02/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>W03 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:17:08</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>122<small>0.6942</small></td><td>88.83 / 89.85</td><td>87.72 / 88.38</td><td>84.41 / 85.12</td><td>74.37 / 73.49<small>误报 32.9%　漏检 51.6%</small></td><td><a href="runs/W03/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>H01 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制 · 分层定位</small><small>联合归一化　20% 选轮　·　种子 7421　03:16:17</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>141<small>0.7110</small></td><td>88.96 / 91.01</td><td>87.62 / 89.60</td><td>83.98 / 86.01</td><td>73.61 / 74.15<small>误报 39.6%　漏检 46.5%</small></td><td><a href="runs/H01/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>W02 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:11:49</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>126<small>0.7185</small></td><td>91.32 / 93.06</td><td>89.34 / 91.13</td><td>84.58 / 86.26</td><td>73.64 / 73.38<small>误报 39.6%　漏检 43.8%</small></td><td><a href="runs/W02/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>W00 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　03:10:47</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>200<small>0.2848</small></td><td>85.58 / 94.27</td><td>—</td><td>—</td><td>—</td><td><a href="runs/W00/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>W00 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　03:09:31</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>153<small>0.3292</small></td><td>89.58</td><td>—</td><td>—</td><td>—</td><td><a href="runs/W00/steel_7421/validation.html">查看图表</a></td></tr><tr><td>W00 · DSA 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:09:13</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.5307</small></td><td>95.64 / 97.74</td><td>94.58 / 96.38</td><td>90.90 / 92.74</td><td>80.93 / 81.25<small>误报 37.2%　漏检 34.7%</small></td><td><a href="runs/W00/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>W01 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:07:08</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>127<small>0.7033</small></td><td>88.93 / 89.62</td><td>87.74 / 88.41</td><td>83.98 / 84.79</td><td>73.94 / 74.04<small>误报 37.7%　漏检 46.5%</small></td><td><a href="runs/W01/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>W00 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　20% 选轮　·　种子 7421　03:02:20</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>185<small>0.7465</small></td><td>93.33 / 94.94</td><td>90.93 / 92.74</td><td>84.74 / 86.75</td><td>72.70 / 72.29<small>误报 38.2%　漏检 46.3%</small></td><td><a href="runs/W00/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V28 · DSB 多任务<small>2 卷积 · 核 48 · 16 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:41:49</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>191<small>0.4344</small></td><td>93.75 / 94.05</td><td>90.73 / 91.10</td><td>83.70 / 83.74</td><td>70.71 / 67.77</td><td><a href="runs/V28/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V26 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>训练集缩放　历史对照　·　种子 7421　02:40:17</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>191<small>0.4403</small></td><td>93.42 / 93.85</td><td>90.46 / 91.31</td><td>83.59 / 84.10</td><td>71.02 / 69.03</td><td><a href="runs/V26/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V25 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>通道归一化　历史对照　·　种子 7421　02:38:19</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>188<small>0.4973</small></td><td>91.85 / 93.34</td><td>89.34 / 90.73</td><td>82.60 / 84.32</td><td>70.08 / 68.81</td><td><a href="runs/V25/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V24 · DSB 多任务<small>4 卷积 · 核 64 · 32 段 · 双向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:36:20</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>167<small>0.4311</small></td><td>93.79 / 94.97</td><td>91.06 / 92.23</td><td>84.35 / 85.84</td><td>71.88 / 71.40</td><td><a href="runs/V24/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V23 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:32:59</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>175<small>0.4129</small></td><td>93.62 / 95.04</td><td>91.27 / 92.57</td><td>84.68 / 86.66</td><td>72.43 / 72.11</td><td><a href="runs/V23/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V22 · DSB 多任务<small>4 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:30:09</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.4432</small></td><td>93.30 / 94.52</td><td>90.23 / 91.80</td><td>83.07 / 84.04</td><td>69.79 / 67.91</td><td><a href="runs/V22/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V21 · DSB 多任务<small>6 卷积 · 核 48 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:27:44</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>188<small>0.4432</small></td><td>92.91 / 93.62</td><td>90.35 / 91.16</td><td>84.13 / 84.43</td><td>71.59 / 69.63</td><td><a href="runs/V21/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V20 · DSB 多任务<small>4 卷积 · 核 48 · 32 段 · 无循环层 · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:25:21</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.4243</small></td><td>93.78 / 95.04</td><td>90.91 / 92.06</td><td>83.98 / 84.65</td><td>71.04 / 68.93</td><td><a href="runs/V20/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V19 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 双向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:23:22</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>140<small>0.4854</small></td><td>92.74 / 93.32</td><td>89.37 / 90.84</td><td>82.27 / 83.54</td><td>69.84 / 67.62</td><td><a href="runs/V19/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V18 · DSB 多任务<small>2 卷积 · 核 96 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:21:19</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>137<small>0.4824</small></td><td>91.71 / 93.75</td><td>89.05 / 90.79</td><td>82.70 / 84.01</td><td>69.82 / 68.16</td><td><a href="runs/V18/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V17 · DSB 多任务<small>2 卷积 · 核 64 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:19:09</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>177<small>0.4264</small></td><td>93.65 / 94.24</td><td>90.80 / 91.66</td><td>83.88 / 84.81</td><td>71.53 / 69.71</td><td><a href="runs/V17/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V16 · DSB 多任务<small>2 卷积 · 核 32 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:17:07</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>176<small>0.4691</small></td><td>93.20 / 94.48</td><td>89.88 / 91.38</td><td>82.70 / 84.21</td><td>69.97 / 68.11</td><td><a href="runs/V16/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V15 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:15:09</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>192<small>0.4856</small></td><td>93.86 / 93.94</td><td>89.75 / 90.21</td><td>81.05 / 80.91</td><td>67.16 / 63.42</td><td><a href="runs/V15/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V14 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:13:09</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>191<small>0.4261</small></td><td>94.59 / 96.19</td><td>90.99 / 92.77</td><td>82.98 / 84.38</td><td>70.12 / 67.69</td><td><a href="runs/V14/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V13 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:11:08</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.4571</small></td><td>94.45 / 96.69</td><td>90.54 / 92.54</td><td>81.62 / 82.68</td><td>67.98 / 65.20</td><td><a href="runs/V13/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V12 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:09:07</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>160<small>0.4308</small></td><td>93.39 / 94.70</td><td>90.63 / 92.03</td><td>83.94 / 85.46</td><td>72.11 / 70.46</td><td><a href="runs/V12/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V01-R6 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　02:07:41</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>113<small>0.2735</small></td><td>88.46 / 93.75</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01-R6/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V11 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:06:33</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>177<small>0.4569</small></td><td>93.57 / 95.22</td><td>90.33 / 92.21</td><td>83.08 / 85.12</td><td>70.71 / 69.85</td><td><a href="runs/V11/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V01-R6 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　02:06:24</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>139<small>0.2972</small></td><td>83.33</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01-R6/steel_7421/validation.html">查看图表</a></td></tr><tr><td>V01-R5 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　02:06:06</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>185<small>0.2688</small></td><td>86.54 / 96.35</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01-R5/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V10 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:04:05</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.4678</small></td><td>91.87 / 92.46</td><td>89.35 / 90.16</td><td>83.20 / 83.51</td><td>70.39 / 68.32</td><td><a href="runs/V10/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V01-R5 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　02:03:50</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>58<small>0.2612</small></td><td>87.50</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01-R5/steel_7421/validation.html">查看图表</a></td></tr><tr><td>V01-R4 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　02:03:20</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>185<small>0.2736</small></td><td>85.58 / 95.31</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01-R4/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V09 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　02:01:36</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>190<small>0.4472</small></td><td>92.77 / 94.54</td><td>90.23 / 91.96</td><td>83.63 / 84.96</td><td>71.22 / 69.55</td><td><a href="runs/V09/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V01-R4 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　02:01:05</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>135<small>0.2672</small></td><td>91.67</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01-R4/steel_7421/validation.html">查看图表</a></td></tr><tr><td>V01-R3 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　02:00:35</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>190<small>0.3151</small></td><td>84.13 / 95.31</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01-R3/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V01-R3 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　01:59:24</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>194<small>0.2704</small></td><td>85.42</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01-R3/steel_7421/validation.html">查看图表</a></td></tr><tr><td>V06 · DSB 多任务<small>4 卷积 · 核 64 · 32 段 · 双向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　01:59:16</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>188<small>0.4299</small></td><td>93.20 / 94.38</td><td>90.77 / 91.65</td><td>84.29 / 85.04</td><td>71.61 / 69.70</td><td><a href="runs/V06/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V01-R2 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　01:59:07</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>125<small>0.2971</small></td><td>84.13 / 96.35</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01-R2/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V01-R2 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　01:57:54</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>74<small>0.2985</small></td><td>91.67</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01-R2/steel_7421/validation.html">查看图表</a></td></tr><tr><td>V01-R1 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　01:57:35</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>186<small>0.3733</small></td><td>82.21 / 93.23</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01-R1/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V01-R1 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　01:56:14</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>129<small>0.2561</small></td><td>91.67</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01-R1/steel_7421/validation.html">查看图表</a></td></tr><tr><td>U09 · 钢板多任务<small>4 卷积 · 核 64 · 32 段 · 双向 LSTM</small><small>联合归一化　·　种子 7421　01:33:01</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>183<small>0.2616</small></td><td>89.90 / 95.31</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U09/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V04 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　01:32:18</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>109<small>0.5622</small></td><td>86.55 / 87.66</td><td>84.73 / 86.54</td><td>80.43 / 82.67</td><td>71.26 / 72.79</td><td><a href="runs/V04/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U09 · 钢桥三状态<small>4 卷积 · 核 64 · 32 段 · 双向 LSTM</small><small>联合归一化　·　种子 7421　01:32:05</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>131<small>0.2125</small></td><td>93.75</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U09/steel_7421/validation.html">查看图表</a></td></tr><tr><td>V02 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　01:31:46</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>114<small>0.3186</small></td><td>86.06 / 94.27</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V02/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V02 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　01:30:26</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>196<small>0.2720</small></td><td>91.67</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V02/steel_7421/validation.html">查看图表</a></td></tr><tr><td>V01 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　01:30:07</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>157<small>0.3302</small></td><td>82.69 / 94.27</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V01 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　·　种子 7421　01:28:45</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>129<small>0.2876</small></td><td>89.58</td><td>—</td><td>—</td><td>—</td><td><a href="runs/V01/steel_7421/validation.html">查看图表</a></td></tr><tr><td>V01 · DSA 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　01:28:19</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>187<small>0.2748</small></td><td>95.95 / 97.49</td><td>94.72 / 96.06</td><td>90.41 / 92.13</td><td>79.88 / 80.39</td><td><a href="runs/V01/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V03 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　01:28:08</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>68<small>0.5296</small></td><td>87.56 / 88.21</td><td>85.77 / 86.65</td><td>80.98 / 82.38</td><td>69.87 / 70.44</td><td><a href="runs/V03/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U15 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>联合归一化　历史对照　·　种子 7421　01:24:48</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>119<small>0.5614</small></td><td>88.98 / 90.30</td><td>86.66 / 87.77</td><td>80.21 / 80.62</td><td>67.20 / 63.29</td><td><a href="runs/U15/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V02 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　01:22:15</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>171<small>0.4681</small></td><td>91.41 / 93.15</td><td>88.77 / 90.70</td><td>82.34 / 83.47</td><td>70.25 / 68.07</td><td><a href="runs/V02/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U14 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>联合归一化　历史对照　·　种子 7421　01:21:04</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>67<small>0.6341</small></td><td>88.41 / 88.34</td><td>85.34 / 84.76</td><td>77.48 / 76.46</td><td>64.64 / 59.76</td><td><a href="runs/U14/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>V01 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM · 时长调制</small><small>联合归一化　历史对照　·　种子 7421　01:18:44</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.4394</small></td><td>92.98 / 94.43</td><td>90.32 / 91.63</td><td>83.91 / 85.44</td><td>71.50 / 70.24</td><td><a href="runs/V01/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U13 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>联合归一化　历史对照　·　种子 7421　01:17:46</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>82<small>0.6009</small></td><td>87.72 / 88.72</td><td>85.66 / 86.00</td><td>79.63 / 78.84</td><td>66.07 / 62.11</td><td><a href="runs/U13/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U12 · DSB 多任务<small>2 卷积 · 核 96 · 32 段 · 单向 LSTM</small><small>联合归一化　历史对照　·　种子 7421　01:14:50</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>142<small>0.5600</small></td><td>89.55 / 91.18</td><td>87.02 / 88.15</td><td>80.47 / 80.90</td><td>67.86 / 64.31</td><td><a href="runs/U12/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U10 · DSB 多任务<small>2 卷积 · 核 24 · 32 段 · 单向 LSTM</small><small>联合归一化　历史对照　·　种子 7421　01:12:41</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>185<small>0.5558</small></td><td>89.65 / 91.35</td><td>87.14 / 88.79</td><td>81.25 / 80.94</td><td>67.97 / 63.96</td><td><a href="runs/U10/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U09 · DSB 多任务<small>4 卷积 · 核 64 · 32 段 · 双向 LSTM</small><small>联合归一化　历史对照　·　种子 7421　01:10:45</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>188<small>0.5300</small></td><td>90.77 / 92.45</td><td>87.66 / 89.38</td><td>80.57 / 81.16</td><td>67.31 / 62.76</td><td><a href="runs/U09/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U07 · DSA 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>训练集缩放　历史对照　·　种子 7421　01:08:08</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>176<small>0.3760</small></td><td>94.34 / 96.39</td><td>92.84 / 94.48</td><td>87.70 / 88.87</td><td>76.23 / 74.74</td><td><a href="runs/U07/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U07 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>训练集缩放　历史对照　·　种子 7421　01:06:09</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>185<small>0.5709</small></td><td>90.88 / 92.05</td><td>87.22 / 88.60</td><td>79.83 / 79.22</td><td>66.27 / 61.81</td><td><a href="runs/U07/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U03 · DSA 多任务<small>6 卷积 · 核 64 · 32 段 · 无循环层</small><small>训练集缩放　历史对照　·　种子 7421　01:04:09</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.3332</small></td><td>95.05 / 97.18</td><td>93.72 / 95.26</td><td>88.70 / 89.98</td><td>77.20 / 75.21</td><td><a href="runs/U03/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U07 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>训练集缩放　·　种子 7421　01:03:52</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>164<small>0.3024</small></td><td>85.58 / 91.67</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U07/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U07 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>训练集缩放　·　种子 7421　01:02:35</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>105<small>0.1532</small></td><td>93.75</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U07/steel_7421/validation.html">查看图表</a></td></tr><tr><td>U03 · 钢板多任务<small>6 卷积 · 核 64 · 32 段 · 无循环层</small><small>训练集缩放　·　种子 7421　01:02:19</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>155<small>0.2638</small></td><td>87.50 / 94.79</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U03/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U03 · DSB 多任务<small>6 卷积 · 核 64 · 32 段 · 无循环层</small><small>训练集缩放　历史对照　·　种子 7421　01:01:18</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>108<small>0.5939</small></td><td>89.63 / 90.48</td><td>86.05 / 86.56</td><td>78.29 / 77.03</td><td>64.60 / 59.65</td><td><a href="runs/U03/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U03 · 钢桥三状态<small>6 卷积 · 核 64 · 32 段 · 无循环层</small><small>训练集缩放　·　种子 7421　01:01:01</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>187<small>0.1809</small></td><td>93.75</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U03/steel_7421/validation.html">查看图表</a></td></tr><tr><td>U05 · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>联合归一化　·　种子 7421　01:00:43</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>151<small>0.2894</small></td><td>84.62 / 94.79</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U05/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U05 · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>联合归一化　·　种子 7421　00:59:30</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>98<small>0.2172</small></td><td>91.67</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U05/steel_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#04_U04">U04</a> · 钢板多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>通道归一化　·　种子 7421　00:59:13</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>151<small>0.2893</small></td><td>84.62 / 94.79</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U04/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U05 · DSA 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>联合归一化　历史对照　·　种子 7421　00:58:18</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>187<small>0.3645</small></td><td>93.95 / 96.21</td><td>92.59 / 94.63</td><td>88.40 / 90.05</td><td>77.14 / 75.85</td><td><a href="runs/U05/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#04_U04">U04</a> · 钢桥三状态<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>通道归一化　·　种子 7421　00:57:59</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>98<small>0.2174</small></td><td>91.67</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U04/steel_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#03_U02">U02</a> · 钢板多任务<small>4 卷积 · 核 64 · 32 段 · 双向 LSTM</small><small>训练集缩放　·　种子 7421　00:57:41</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>185<small>0.2652</small></td><td>87.98 / 94.27</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U02/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#03_U02">U02</a> · 钢桥三状态<small>4 卷积 · 核 64 · 32 段 · 双向 LSTM</small><small>训练集缩放　·　种子 7421　00:56:20</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>190<small>0.1919</small></td><td>93.75</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U02/steel_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#02_U01">U01</a> · 钢板多任务<small>2 卷积 · 核 32 · 16 段 · 单向 LSTM</small><small>训练集缩放　·　种子 7421　00:56:01</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>195<small>0.3115</small></td><td>85.58 / 94.27</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U01/plate_joint_7421/validation.html">查看图表</a></td></tr><tr><td>U05 · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>联合归一化　历史对照　·　种子 7421　00:55:47</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>157<small>0.5434</small></td><td>90.07 / 91.64</td><td>87.30 / 88.75</td><td>80.95 / 80.99</td><td>67.92 / 63.21</td><td><a href="runs/U05/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#04_U04">U04</a> · DSA 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>通道归一化　历史对照　·　种子 7421　00:53:37</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>178<small>0.3672</small></td><td>93.82 / 96.07</td><td>92.55 / 94.57</td><td>88.25 / 89.97</td><td>77.45 / 76.29</td><td><a href="runs/U04/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#02_U01">U01</a> · 钢桥三状态<small>2 卷积 · 核 32 · 16 段 · 单向 LSTM</small><small>训练集缩放　·　种子 7421　00:53:16</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>141<small>0.1367</small></td><td>95.83</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U01/steel_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#04_U04">U04</a> · DSB 多任务<small>2 卷积 · 核 48 · 32 段 · 单向 LSTM</small><small>通道归一化　历史对照　·　种子 7421　00:51:32</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>142<small>0.5686</small></td><td>89.34 / 90.92</td><td>86.60 / 87.82</td><td>80.06 / 80.68</td><td>66.88 / 63.10</td><td><a href="runs/U04/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#03_U02">U02</a> · DSA 多任务<small>4 卷积 · 核 64 · 32 段 · 双向 LSTM</small><small>训练集缩放　历史对照　·　种子 7421　00:49:23</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>190<small>0.3404</small></td><td>94.87 / 96.98</td><td>93.37 / 95.05</td><td>88.29 / 89.79</td><td>76.98 / 75.25</td><td><a href="runs/U02/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#03_U02">U02</a> · DSB 多任务<small>4 卷积 · 核 64 · 32 段 · 双向 LSTM</small><small>训练集缩放　历史对照　·　种子 7421　00:46:53</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>162<small>0.5669</small></td><td>90.31 / 91.28</td><td>86.84 / 87.54</td><td>78.87 / 78.31</td><td>65.96 / 60.83</td><td><a href="runs/U02/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#02_U01">U01</a> · DSA 多任务<small>2 卷积 · 核 32 · 16 段 · 单向 LSTM</small><small>训练集缩放　历史对照　·　种子 7421　00:44:26</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>194<small>0.3757</small></td><td>94.13 / 96.32</td><td>92.56 / 94.40</td><td>87.55 / 88.79</td><td>75.31 / 73.28</td><td><a href="runs/U01/DSA_joint_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#02_U01">U01</a> · DSB 多任务<small>2 卷积 · 核 32 · 16 段 · 单向 LSTM</small><small>训练集缩放　历史对照　·　种子 7421　00:42:59</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>183<small>0.5928</small></td><td>89.92 / 91.11</td><td>86.80 / 87.38</td><td>79.28 / 78.48</td><td>65.32 / 59.90</td><td><a href="runs/U01/DSB_joint_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#02_U01">U01</a> · 钢板六位置 · 旧任务对照<small>2 卷积 · 核 32 · 16 段 · 单向 LSTM</small><small>训练集缩放　·　种子 7421　00:42:34</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>139<small>0.4751</small></td><td>83.85</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U01/plate_loc_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#02_U01">U01</a> · 钢桥三状态 · 旧任务对照<small>2 卷积 · 核 32 · 16 段 · 单向 LSTM</small><small>训练集缩放　·　种子 7421　00:41:35</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>153<small>0.1319</small></td><td>95.83</td><td>—</td><td>—</td><td>—</td><td><a href="runs/U01/cut_state_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#02_U01">U01</a> · DSA 定位 · 旧任务对照<small>2 卷积 · 核 32 · 16 段 · 单向 LSTM</small><small>训练集缩放　历史对照　·　种子 7421　00:41:20</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>192<small>0.4165</small></td><td>93.56</td><td>92.09</td><td>87.05</td><td>75.51</td><td><a href="runs/U01/DSA_loc_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#02_U01">U01</a> · DSB 定位 · 旧任务对照<small>2 卷积 · 核 32 · 16 段 · 单向 LSTM</small><small>训练集缩放　历史对照　·　种子 7421　00:39:55</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>179<small>0.6155</small></td><td>89.48</td><td>86.20</td><td>78.62</td><td>64.90</td><td><a href="runs/U01/DSB_loc_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#02_U01">U01</a> · DSA 程度 · 旧任务对照<small>2 卷积 · 核 32 · 16 段 · 单向 LSTM</small><small>训练集缩放　历史对照　·　种子 7421　00:38:32</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>105<small>0.7510</small></td><td>79.29</td><td>77.74</td><td>73.61</td><td>63.22</td><td><a href="runs/U01/DSA_level_7421/validation.html">查看图表</a></td></tr><tr><td><a target="_blank" href="结构图/网络与技术路线.html#02_U01">U01</a> · DSB 程度 · 旧任务对照<small>2 卷积 · 核 32 · 16 段 · 单向 LSTM</small><small>训练集缩放　历史对照　·　种子 7421　00:37:17</small></td>
+        <td>完成　200 / 200<progress value="200" max="200"></progress></td>
+        <td>197<small>0.8142</small></td><td>76.19</td><td>73.71</td><td>68.09</td><td>54.39</td><td><a href="runs/U01/DSB_level_7421/validation.html">查看图表</a></td></tr></tbody></table></main></html>
